@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Les coulisses de mon portfolio - Martin Houziaux</title>
+    <meta name="description" content="D'abord projet scolaire, puis vitrine personnelle : comment j'ai conçu et codé ce portfolio à la main en HTML et CSS, du choix des couleurs aux animations.">
+    <link rel="canonical" href="https://martinhouziaux.com/Portfolio.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Les coulisses de mon portfolio - Martin Houziaux">
+    <meta property="og:description" content="D'abord projet scolaire, puis vitrine personnelle : comment j'ai conçu et codé ce portfolio à la main en HTML et CSS, du choix des couleurs aux animations.">
+    <meta property="og:url" content="https://martinhouziaux.com/Portfolio.html">
+    <meta property="og:image" content="https://martinhouziaux.com/img/partage.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common-styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="text-center" data-aos="fade-down">
+            <a href="/" class="back-button">← Retour à l'accueil</a>
+        </div>
+        <div class="project-header">
+            <h1 data-aos="fade-up">PORTFOLIO</h1>
+            <p class="project-subtitle" data-aos="fade-up" data-aos-delay="100">Projet scolaire &amp; personnel - Depuis 2021</p>
+        </div>
+        <div class="hero-section">
+            <img src="img/projets/portfolio-accueil.webp" width="1920" height="1080" alt="Page d'accueil du portfolio de Martin Houziaux" class="hero-image" data-aos="fade-up">
+            <div class="divider"></div>
+        </div>
+        <div class="two-columns">
+            <div class="content-column" data-aos="fade-right">
+                <h2 class="section-title">À PROPOS</h2>
+                <p class="section-content">
+                    Étant d'abord un projet scolaire, il est devenu un projet personnel que je fais évoluer depuis 2021.
+                    <br><br>
+                    En effet mon portfolio permet de me présenter moi-même ainsi que mes travaux.
+                    <br><br>
+                    Ce type de projet me motive particulièrement car il permet d'exprimer sa créativité et de mettre en avant ses qualités.
+                </p>
+            </div>
+            <div class="content-column" data-aos="fade-left">
+                <h2 class="section-title">RÔLE ET COMPÉTENCES</h2>
+                <p class="section-content">
+                    Souhaitant exprimer mes compétences acquises en DUT Informatique, j'ai décidé de créer mon portfolio en full code du début à la fin.
+                    <br><br>
+                    J'ai d'abord maquetté un potentiel visuel voulu et effectué un choix sur les couleurs. J'ai opté pour des couleurs pastels sur fond "beige" afin de faire ressortir au maximum le texte.
+                    <br><br>
+                    Mes compétences sont présentées sous forme de cartes à badges, colorées par domaine. Afin d'animer mes pages j'ai choisi d'utiliser la bibliothèque javascript AOS (Animation On Scroll) afin d'apporter une touche de dynamisme.
+                    <br><br>
+                    Fin 2025, j'ai refondu l'ensemble : nouvelles cartes de compétences, pages dédiées à mes centres d'intérêt et galeries d'images en plein écran.
+                </p>
+            </div>
+        </div>
+        <div class="team-section" data-aos="fade-up">
+            <h2 class="section-title">MEMBRE DE L'ÉQUIPE</h2>
+            <p><strong>Martin Houziaux</strong></p>
+        </div>
+        <div class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/projets/portfolio-competences.webp" width="1920" height="1080" alt="Section Compétences du portfolio, en cartes à badges" loading="lazy">
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="img/projets/portfolio-projets.webp" width="1920" height="1080" alt="Section Projets du portfolio" loading="lazy">
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/projets/portfolio-loisirs.webp" width="1920" height="1080" alt="Section Centres d'intérêt du portfolio" loading="lazy">
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="img/projets/PortfolioIndex.png" width="1920" height="1080" alt="Première version du portfolio, en 2022" loading="lazy">
+                </div>
+            </div>
+        </div>
+        <!-- Autres projets -->
+        <div class="other-projects">
+            <h2 data-aos="fade-up">Autres projets</h2>
+            <div class="projects-grid">
+                <a href="Monkitsolaire.html" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <img src="img/projets/logo-mks2.webp" width="512" height="512" class="card-img" alt="Mon Kit Solaire" loading="lazy">
+                        <div class="card-img-overlay mksorange">
+                            <div class="dates">2022-2026</div>
+                            <h3 class="card-title">Mon Kit Solaire ★<br>Alternance puis CDI en SEO</h3>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="vdl.html" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <img src="img/projets/logo-babl.png" width="500" height="500" class="card-img" alt="Vente de liens" loading="lazy">
+                        <div class="card-img-overlay bgred">
+                            <div class="dates">2025</div>
+                            <h3 class="card-title">Vente de Liens ★<br>Auto-entreprise SEO</h3>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Manetie.html" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <img src="img/projets/manetie.webp" width="512" height="512" class="card-img" alt="Manetie" loading="lazy">
+                        <div class="card-img-overlay bggreen">
+                            <div class="dates">2021-2022</div>
+                            <h3 class="card-title">Alternance ★<br>Communication au sein d'un groupe immobilier</h3>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Loopgame.html" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <img src="img/projets/loopgame.png" width="512" height="512" class="card-img" alt="LoopGame" loading="lazy">
+                        <div class="card-img-overlay bgred">
+                            <div class="dates">2021</div>
+                            <h3 class="card-title">LoopGame ★<br>Jeu de société en anglais</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="text-center" data-aos="fade-up">
+            <a href="/" class="back-button">← Retour à l'accueil</a>
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="lightbox.js"></script>
+    <script src="animations.js"></script>
+    <footer class="copyright-footer">
+        <p>© Martin Houziaux</p>
+    </footer>
+</body>
+</html>
