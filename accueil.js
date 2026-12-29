@@ -2,10 +2,9 @@
 
 // Rien sur écran tactile, ni si le visiteur a demandé moins d'animations
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    // Intro : le décor suit la souris (--mx et --my, utilisés dans le CSS)
-    const intro = document.querySelector('.intro');
-    const visuel = document.querySelector('.intro-visuel') || intro;
-    intro.addEventListener('pointermove', (e) => {
+    // Intro : les formes autour de la photo se décalent
+    const visuel = document.querySelector('.intro-visuel');
+    document.querySelector('.intro').addEventListener('pointermove', (e) => {
         visuel.style.setProperty('--mx', e.clientX / innerWidth - 0.5);
         visuel.style.setProperty('--my', e.clientY / innerHeight - 0.5);
     });
