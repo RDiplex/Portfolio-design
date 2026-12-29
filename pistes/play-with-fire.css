@@ -37,17 +37,20 @@ a { color: inherit; text-decoration: none; }
 .ouverture::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--nuit)); }
 h1 { position: absolute; z-index: 2; inset: 0; font-weight: 400; color: var(--creme); }
 h1 span { position: absolute; line-height: 1; white-space: nowrap; }
-/* Prénom et nom de part et d'autre du flacon, dont la largeur suit la hauteur de l'écran */
-h1 { --ecart: max(6.2vw, 7.8svh); --corps: min(7.4vw, calc((48vw - var(--ecart)) / 5.3)); }
-.prenom { right: calc(50% + var(--ecart)); top: 31%; font: 700 var(--corps)/1 var(--titre); text-transform: uppercase; letter-spacing: -.01em; }
-.nom { left: calc(50% + var(--ecart)); top: 31%; font: 200 calc(var(--corps) * .97)/1.08 var(--fin); text-transform: uppercase; }
-.poste { left: calc(50% + var(--ecart) + .3vw); top: calc(31% + var(--corps) * 1.22); font: 300 clamp(1.4rem, 2.5vw, 2.8rem)/1.1 var(--fin); }
+/* Le nom est posé sur le sol laqué : le prénom en matière de feu, le nom en trait fin, avec son reflet */
+h1 { --u: min(1vw, 1.72svh); --hs: max(56.26vw, calc(100svh - 58px)); }
+.prenom, .nom { left: 46%; transform: translateX(-50%); text-transform: uppercase; }
+.prenom { bottom: calc(var(--hs) * .17 + var(--u) * 12.9); font: 800 calc(var(--u) * 19.4)/.8 var(--titre); letter-spacing: -.015em; padding: .06em .02em; background: #e8501c url(img/braise.webp) 0 0 / calc(var(--u) * 34); background-clip: text; -webkit-background-clip: text; color: transparent; animation: braise 26s linear infinite; }
+@keyframes braise { to { background-position: calc(var(--u) * 34) calc(var(--u) * -68); } }
+.nom { bottom: calc(var(--hs) * .17 - var(--u) * 3.3); font: 200 calc(var(--u) * 15.2)/1 var(--fin); }
+.nom::after { content: attr(data-reflet); content: attr(data-reflet) / ""; position: absolute; left: 0; top: 100%; margin-top: -.42em; transform: scaleY(-1); opacity: .5; filter: blur(.012em); -webkit-mask: linear-gradient(transparent 42%, #000 90%); mask: linear-gradient(transparent 42%, #000 90%); }
+.poste { left: calc(46% - var(--u) * 38.6); bottom: 24px; font: 300 clamp(1.4rem, 2.4vw, 2.7rem)/1.1 var(--fin); }
 
 /* Sections */
 section:not(.ouverture) { padding: clamp(80px, 11vw, 170px) var(--marge) 0; }
 h2 { font: 500 clamp(3.2rem, 9.5vw, 9rem)/.95 var(--titre); letter-spacing: -.025em; color: var(--creme); margin-bottom: clamp(36px, 5vw, 76px); }
 
-/* À propos : la photo est posée sur le sol laqué, comme le flacon */
+/* À propos : la photo est posée sur le sol laqué */
 #apropos { background: radial-gradient(60vw 46vw at 12% 46%, rgb(196 92 22 / .42), transparent 70%), var(--nuit); }
 .presentation { display: grid; grid-template-columns: 270px 1fr; gap: clamp(36px, 8vw, 130px); align-items: center; }
 .portrait { position: relative; padding-bottom: 96px; }
@@ -130,11 +133,14 @@ footer { padding: 26px var(--marge); font-size: .95rem; }
 }
 @media (min-width: 560px) and (max-width: 900px) { .projet { flex-basis: 38vw; } .lames { grid-template-columns: 1fr 1fr; } .loisir-texte { width: 100%; } }
 @media (max-aspect-ratio: 5/8) {
-    .scene { --l: max(100vw, calc((100svh - 58px) * .5556)); width: var(--l); aspect-ratio: 900 / 1620; }
-    h1 { --u: min(1vw, .47svh); }
-    h1 span.prenom, h1 span.nom, h1 span.poste { left: var(--marge); right: auto; }
-    .prenom { top: 3.5%; font-size: calc(var(--u) * 15); }
-    .nom { top: calc(3.5% + var(--u) * 14.6); font-size: calc(var(--u) * 14); font-weight: 300; }
-    .poste { top: calc(3.5% + var(--u) * 31); font-size: calc(var(--u) * 5.8); }
+    .scene { --l: max(100vw, calc((100svh - 58px) * .5556)); width: var(--l); aspect-ratio: 5 / 9; }
+    h1 { --u: 1.13vw; }
+    h1 span.prenom, h1 span.nom, h1 span.poste { bottom: auto; }
+    .prenom, .nom { left: 50%; }
+    h1 span.poste { left: calc(50% - var(--u) * 38.6); }
+    .prenom { top: 6%; }
+    .nom { top: calc(6% + var(--u) * 16.2); font-weight: 300; }
+    .nom::after { display: none; }
+    .poste { top: calc(6% + var(--u) * 32); font-size: 6vw; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -1,14 +1,14 @@
-/* Piste « Blue Suit » : plein soleil sur un mur de béton et une table marine ; le vocabulaire du tailleur.
+/* Piste « Blue Suit » : plein soleil sur un mur de béton, tissu marine, lettres en volume ; le vocabulaire du tailleur.
    Feuille autonome : elle ne dépend pas de common-styles.css. */
 :root {
     --marine: #17134f;
     --marine-fonce: #0e0b36;
     --mur: #dededf;
     --blanc: #fbfbfa;
-    --pomme: #b7d334;
-    --pulpe: #f0552d;
-    --chair: #f2efbf;
-    --raphia: #e3bd98;
+    --vert: #b7d334;
+    --corail: #f0552d;
+    --creme: #f2efbf;
+    --sable: #e3bd98;
     --marge: clamp(20px, 4.4vw, 76px);
     --large: 118%;
 }
@@ -19,17 +19,17 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--pulpe); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--corail); outline-offset: 3px; }
 .icone { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* Menu : une bande de six cases */
 .nav { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr) 1.35fr; background: var(--blanc); border-bottom: 2px solid var(--marine); font-weight: 600; line-height: 1.2; }
 .nav a { height: 54px; display: flex; align-items: center; padding: 0 18px; white-space: nowrap; transition: background .15s, color .15s; }
 .nav a + a { border-left: 2px solid var(--marine); }
-.nav a:hover { background: var(--pomme); }
-.nav a.ici { box-shadow: inset 0 -7px 0 var(--pulpe); }
+.nav a:hover { background: var(--vert); }
+.nav a.ici { box-shadow: inset 0 -7px 0 var(--corail); }
 .nav .nav-cv { background: var(--marine); color: #fff; }
-.nav .nav-cv:hover { background: var(--pulpe); }
+.nav .nav-cv:hover { background: var(--corail); }
 
 /* Ouverture */
 .ouverture { position: relative; height: calc(100svh - 56px); min-height: 560px; overflow: hidden; background: var(--mur); }
@@ -39,7 +39,7 @@ h1 { position: absolute; left: var(--marge); top: clamp(28px, 7vh, 76px); font-s
 h1 span { display: block; }
 .prenom, .nom { font-size: clamp(3rem, 7.4vw, 8.6rem); margin-left: -.05em; }
 .poste { margin-top: .7em; font-size: clamp(1.2rem, 2vw, 2.2rem); font-weight: 500; font-stretch: 112%; letter-spacing: 0; text-transform: none; line-height: 1.1; }
-/* La photo : un tirage accroché au mur, avec la même ombre que le flacon */
+/* La photo : un tirage accroché au mur, avec la même ombre que les lettres */
 .tirage { position: absolute; left: var(--marge); bottom: 7%; width: clamp(150px, min(17vw, 28vh), 250px); padding: 10px; background: #fff; box-shadow: -3px 4px 3px rgb(40 44 66 / .3), -20px 24px 5px rgb(56 62 92 / .36); }
 .photo { width: 100%; height: auto; }
 
@@ -64,16 +64,16 @@ h2 { font-size: clamp(2.5rem, 7vw, 7rem); font-weight: 800; font-stretch: 125%; 
 .domaine:hover { transform: translate(6px, -8px) rotate(-.6deg); }
 .domaine h3 { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; font-weight: 750; font-stretch: var(--large); line-height: 1.15; letter-spacing: -.015em; margin-bottom: 14px; }
 .domaine ul { display: flex; flex-wrap: wrap; gap: 0 20px; font-weight: 500; line-height: 1.75; }
-.seo { grid-column: span 6; --fond: var(--pomme); }
+.seo { grid-column: span 6; --fond: var(--vert); }
 .seo h3 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
 .seo ul { font-size: 1.15rem; }
 .analytics { grid-column: span 6; --fond: url(img/tissage.svg), var(--marine); --encre: #fff; }
 .analytics h3 { font-size: clamp(1.5rem, 2.3vw, 2.3rem); }
 .analytics ul { font-size: 1.15rem; }
 .tools { grid-column: span 5; --fond: var(--blanc); }
-.cms { grid-column: span 7; --fond: var(--raphia); }
-.conversion { grid-column: span 4; --fond: var(--pulpe); --encre: #1c0a08; }
-.management { grid-column: span 4; --fond: var(--chair); }
+.cms { grid-column: span 7; --fond: var(--sable); }
+.conversion { grid-column: span 4; --fond: var(--corail); --encre: #1c0a08; }
+.management { grid-column: span 4; --fond: var(--creme); }
 .soft { grid-column: span 4; --fond: var(--marine-fonce); --encre: #fff; }
 
 /* Projets : deux grands, quatre petits */
@@ -85,7 +85,7 @@ h2 { font-size: clamp(2.5rem, 7vw, 7rem); font-weight: 800; font-stretch: 125%; 
 .projet:nth-child(-n+2) img { aspect-ratio: 16 / 9; object-fit: contain; }
 .mks .projet-image { background: #14038f; }
 .vdl .projet-image { background: #fff; outline: 2px solid var(--marine); outline-offset: -2px; }
-.projet:hover .projet-image { transform: translate(8px, -8px); box-shadow: -16px 16px 0 var(--pomme); }
+.projet:hover .projet-image { transform: translate(8px, -8px); box-shadow: -16px 16px 0 var(--vert); }
 .projet-texte { padding-top: 16px; }
 .dates { font-weight: 500; color: #b5300d; }
 .projet h3 { font-size: 1.4rem; line-height: 1.25; font-weight: 750; font-stretch: var(--large); letter-spacing: -.015em; }
@@ -93,13 +93,13 @@ h2 { font-size: clamp(2.5rem, 7vw, 7rem); font-weight: 800; font-stretch: 125%; 
 .projet h3 span { font-size: 1.05rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
 
 /* Centres d'intérêt : mosaïque bord à bord */
-#hobbies { background: var(--pulpe); color: #1c0a08; padding-inline: 0; padding-bottom: 0; }
+#hobbies { background: var(--corail); color: #1c0a08; padding-inline: 0; padding-bottom: 0; }
 #hobbies h2 { padding-inline: var(--marge); }
 .mosaique { display: grid; grid-template-columns: repeat(3, 1fr); }
 .loisir { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
 .loisir > img { width: 100%; height: clamp(190px, 21vw, 340px); object-fit: cover; }
 .loisir-texte { padding: 24px clamp(18px, 2.4vw, 40px) 38px; background: var(--c, var(--blanc)); color: var(--marine); transition: background .2s, color .2s; }
-.cinema, .jeuxvideo, .automobile { --c: var(--chair); }
+.cinema, .jeuxvideo, .automobile { --c: var(--creme); }
 .loisir:hover .loisir-texte { background: var(--marine); color: #fff; }
 .loisir h3 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 750; font-stretch: var(--large); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 10px; }
 
@@ -107,11 +107,11 @@ h2 { font-size: clamp(2.5rem, 7vw, 7rem); font-weight: 800; font-stretch: 125%; 
 #contact { background: var(--mur) url(img/beton.webp); }
 .contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: end; }
 .coordonnees h3 { font-size: 1.3rem; font-weight: 600; }
-.mail { display: inline-block; margin: 8px 0 30px; font-size: clamp(1.4rem, 2.7vw, 2.9rem); font-weight: 750; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; background: linear-gradient(var(--pomme) 0 0) 0 96% / 100% .22em no-repeat; }
+.mail { display: inline-block; margin: 8px 0 30px; font-size: clamp(1.4rem, 2.7vw, 2.9rem); font-weight: 750; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; background: linear-gradient(var(--vert) 0 0) 0 96% / 100% .22em no-repeat; }
 .boutons { display: flex; flex-wrap: wrap; gap: 14px; }
 .bouton { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; font-weight: 650; border: 2px solid var(--marine); transition: background .15s, color .15s; }
 .bouton-cv { background: var(--marine); color: #fff; }
-.bouton:hover { background: var(--pulpe); border-color: var(--pulpe); color: #1c0a08; }
+.bouton:hover { background: var(--corail); border-color: var(--corail); color: #1c0a08; }
 .carte { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #fff; border: 10px solid #fff; box-shadow: -3px 4px 3px rgb(40 44 66 / .3), -20px 24px 5px rgb(56 62 92 / .32); }
 .carte .icone { width: 44px; height: 44px; }
 .carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -34,9 +34,9 @@ float flamme(vec2 uv, vec2 c, vec2 d, float graine) {
     return smoothstep(0., .8, largeur - abs(p.x)) * smoothstep(0., .3, y) * creux;
 }
 
-// Trois langues de feu, à gauche du flacon
+// Trois langues de feu : à droite en paysage, au centre en portrait
 vec3 scene(vec2 uv, float ratio) {
-    float l = ratio > 1. ? 1. : .62, x = ratio > 1. ? ratio * .115 : ratio * .16;
+    float l = 1., x = ratio > 1. ? ratio * .93 : ratio * .5;
     float f = flamme(uv, vec2(x, sol - .03), vec2(.17, .50) * l, 1.)
             + flamme(uv, vec2(x + .085 * l, sol - .03), vec2(.12, .36) * l, 5.) * .95
             + flamme(uv, vec2(x - .09 * l, sol - .03), vec2(.15, .40) * l, 11.) * .8;
@@ -56,7 +56,7 @@ void main() {
     // Braises
     for (float i = 0.; i < 14.; i++) {
         float v = fract(temps * (.035 + .03 * hasard(vec2(i, 2.))) + hasard(vec2(i, 3.)));
-        vec2 b = vec2(ratio * .42 * hasard(vec2(i, 1.)) + sin(temps * .6 + i * 2.) * .03 + vent * v * .3, sol + v * .7);
+        vec2 b = vec2(ratio * (ratio > 1. ? .5 + .48 * hasard(vec2(i, 1.)) : hasard(vec2(i, 1.))) + sin(temps * .6 + i * 2.) * .03 + vent * v * .3, sol + v * .7);
         c += vec3(1., .5, .12) * smoothstep(.004, .0, length(uv - b)) * sin(v * 3.14);
     }
     gl_FragColor = vec4(c, 1.);
@@ -113,7 +113,7 @@ if (gl) {
 
         // La souris fait pencher les flammes
         document.querySelector('.ouverture').addEventListener('pointermove', (e) => {
-            if (e.pointerType === 'mouse') cible = e.clientX / innerWidth - 0.4;
+            if (e.pointerType === 'mouse') cible = e.clientX / innerWidth - 0.6;
         });
     }
 }
