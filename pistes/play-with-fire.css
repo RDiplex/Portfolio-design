@@ -1,444 +1,140 @@
-/* Piste « Play with Fire » : brun fumé, ambre, bordeaux et or.
-   Complète common-styles.css. Lettres : Cinzel gras + Josefin Sans fine, comme PLAY / FIRE sur l'étiquette. */
-
-.feu {
-    --nuit: #120704;
-    --bordeaux: #3E0E19;
-    --ambre: #F6A848;
-    --or: #FCD689;
-    --creme: #F7E6C8;
-    --metal: linear-gradient(100deg, #C98A3E, #FCE3A6 35%, #DB9A4A 60%, #FBD98F 85%, #B9762F);
-    --filet: rgba(252, 214, 137, 0.28);
-    --jaune: var(--ambre);
-    --beige: var(--creme);
-    --encre: var(--nuit);
-    --arrondi: 0px;
-    background: var(--nuit);
-    color: var(--creme);
-    font-family: 'Josefin Sans', sans-serif;
+/* Piste « Play with Fire » : une pièce noire, un sol laqué, une seule source de lumière.
+   Feuille autonome : elle ne dépend pas de common-styles.css. */
+:root {
+    --nuit: #0b0504;
+    --brun: #1d0c06;
+    --bordeaux: #5c0d1c;
+    --braise: #ff7a1f;
+    --ambre: #f3b25e;
+    --creme: #ffe9cd;
+    --texte: #dcc3a8;
+    --marge: clamp(20px, 6vw, 104px);
+    --titre: "Bodoni Moda", Didot, serif;
+    --fin: "Josefin Sans", "Century Gothic", sans-serif;
 }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--nuit); }
+body { margin: 0 0 58px; color: var(--texte); font: 400 1.05rem/1.65 Figtree, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, canvas { display: block; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ambre); outline-offset: 4px; }
+.icone { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-.feu h2,
-.feu h3 {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    letter-spacing: 0;
+/* Menu : un pied de cadre, avec une mèche qui brûle au fil de la page */
+.nav { position: fixed; inset: auto 0 0; z-index: 10; height: 58px; padding: 0 var(--marge); display: flex; align-items: center; justify-content: space-between; gap: 28px; background: rgb(11 5 4 / .92); border-top: 1px solid rgb(243 178 94 / .22); font: 400 1rem/1 var(--fin); color: var(--creme); white-space: nowrap; }
+.nav::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--lu, 0)); background: linear-gradient(90deg, var(--bordeaux), var(--braise) 70%, #ffe2a0); }
+.nav a { padding: 12px 0 9px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.nav a:hover, .nav a.ici { color: var(--ambre); border-color: currentColor; }
+.nav .nav-cv { color: var(--ambre); border-color: rgb(243 178 94 / .5); }
+
+/* Ouverture */
+.ouverture { position: relative; height: calc(100svh - 58px); min-height: 520px; overflow: hidden; background: var(--brun); }
+.scene { --l: max(100vw, calc((100svh - 58px) * 1.777)); position: absolute; left: 50%; bottom: 0; width: max(var(--l), 925px); aspect-ratio: 2200 / 1238; transform: translateX(-50%); }
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene canvas { mix-blend-mode: screen; filter: blur(.42vw); }
+.ouverture::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--nuit)); }
+h1 { position: absolute; z-index: 2; inset: 0; font-weight: 400; color: var(--creme); }
+h1 span { position: absolute; line-height: 1; white-space: nowrap; }
+/* Prénom et nom de part et d'autre du flacon, dont la largeur suit la hauteur de l'écran */
+h1 { --ecart: max(6.2vw, 7.8svh); --corps: min(7.4vw, calc((48vw - var(--ecart)) / 5.3)); }
+.prenom { right: calc(50% + var(--ecart)); top: 31%; font: 700 var(--corps)/1 var(--titre); text-transform: uppercase; letter-spacing: -.01em; }
+.nom { left: calc(50% + var(--ecart)); top: 31%; font: 200 calc(var(--corps) * .97)/1.08 var(--fin); text-transform: uppercase; }
+.poste { left: calc(50% + var(--ecart) + .3vw); top: calc(31% + var(--corps) * 1.22); font: 300 clamp(1.4rem, 2.5vw, 2.8rem)/1.1 var(--fin); }
+
+/* Sections */
+section:not(.ouverture) { padding: clamp(80px, 11vw, 170px) var(--marge) 0; }
+h2 { font: 500 clamp(3.2rem, 9.5vw, 9rem)/.95 var(--titre); letter-spacing: -.025em; color: var(--creme); margin-bottom: clamp(36px, 5vw, 76px); }
+
+/* À propos : la photo est posée sur le sol laqué, comme le flacon */
+#apropos { background: radial-gradient(60vw 46vw at 12% 46%, rgb(196 92 22 / .42), transparent 70%), var(--nuit); }
+.presentation { display: grid; grid-template-columns: 270px 1fr; gap: clamp(36px, 8vw, 130px); align-items: center; }
+.portrait { position: relative; padding-bottom: 96px; }
+.portrait::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 95px); height: 95px; background: url(img/martin.webp) 50% 100% / 100% auto; transform: scaleY(-1); opacity: .32; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); filter: blur(1.5px); }
+.photo { width: 100%; height: auto; }
+.accroche { font: 500 clamp(1.5rem, 2.7vw, 2.55rem)/1.32 var(--titre); color: var(--creme); max-width: 25em; text-wrap: pretty; }
+.etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(30px, 5vw, 70px); }
+.etape img { width: min(100%, 230px); height: auto; margin: 0 0 6px -14px; }
+
+/* Compétences : une liste qui s'embrase ligne par ligne */
+.domaine { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; align-items: baseline; padding: 24px var(--marge); margin: 0 calc(var(--marge) * -1); isolation: isolate; }
+.domaine::before { content: ""; position: absolute; left: var(--marge); right: var(--marge); top: 0; height: 1px; background: linear-gradient(90deg, var(--braise), rgb(92 13 28 / .8) 55%, transparent); }
+.domaine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #a8330c, var(--bordeaux) 45%, transparent 92%); opacity: 0; transition: opacity .35s; }
+.domaine:hover::after { opacity: 1; }
+.domaine h3 { font: 600 clamp(1.55rem, 2.7vw, 2.5rem)/1.12 var(--titre); color: var(--ambre); transition: color .3s; }
+.domaine .icone { display: none; }
+.domaine:hover h3, .domaine:hover li { color: #fff3e0; }
+.domaine ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.domaine li { transition: color .3s; }
+
+/* Projets : des panneaux posés sur la laque, à faire défiler */
+#projets { padding-inline: 0; background: linear-gradient(transparent 30%, #2b0d06 63%, #120605 63.2%, var(--nuit)); padding-bottom: 20px; }
+#projets h2 { padding-inline: var(--marge); }
+.rail { display: flex; gap: clamp(24px, 3.4vw, 56px); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--marge); padding: 6px var(--marge) 30px; scrollbar-color: var(--braise) #2a120b; scrollbar-width: thin; }
+.projet { flex: 0 0 clamp(240px, 25vw, 360px); scroll-snap-align: start; }
+.projet-image { position: relative; margin-bottom: 26px; }
+.projet-image img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #fff; transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s; box-shadow: 0 1px 0 rgb(0 0 0 / .6), 0 0 70px rgb(255 122 31 / .10); }
+.projet:hover img, .projet:focus-visible img { transform: translateY(-10px); box-shadow: 0 26px 40px -18px rgb(255 122 31 / .75), 0 0 110px rgb(255 122 31 / .35); }
+.dates { font: 300 1.1rem/1 var(--fin); color: var(--ambre); margin-bottom: 10px; }
+.projet h3 { font: 600 1.65rem/1.2 var(--titre); color: var(--creme); }
+.projet h3 span { font: 400 1rem/1.5 Figtree, sans-serif; color: var(--texte); }
+
+/* Centres d'intérêt : six lames dans le noir, celle qu'on approche s'éclaire */
+.lames { display: flex; gap: 6px; height: min(620px, 74vh); min-height: 460px; }
+.loisir { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: #000; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
+.loisir > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; transition: opacity .5s; }
+.loisir::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(11 5 4 / .95) 88%); }
+.loisir-texte { position: absolute; z-index: 1; left: 0; bottom: 0; width: min(460px, 78vw); padding: 0 26px 26px; }
+.loisir h3 { font: 500 clamp(1.5rem, 2.2vw, 2.1rem)/1.1 var(--titre); color: var(--creme); white-space: nowrap; transform-origin: 0 100%; transition: transform .5s; }
+.loisir p { margin-top: 10px; color: var(--creme); }
+.loisir.ouvert { flex-grow: 4.6; }
+.loisir.ouvert .loisir-texte { width: min(460px, 100%); }
+.loisir.ouvert > img { opacity: 1; }
+@media (min-width: 901px) {
+    .loisir:not(.ouvert) h3 { transform: translate(24px, 0) rotate(-90deg); }
+    .loisir:not(.ouvert) p { position: absolute; opacity: 0; }
+    .loisir.ouvert p { animation: lueur .5s .25s both; }
 }
+@keyframes lueur { from { opacity: 0; } }
 
-.feu a:focus-visible {
-    outline-color: var(--ambre);
+/* Me trouver : retour à la lueur du début */
+#contact { margin-top: clamp(80px, 11vw, 170px); padding-bottom: clamp(60px, 8vw, 120px) !important; background: radial-gradient(70vw 60vw at 100% 0, #f5ab4c, #b9601a 34%, #5a260d 62%, transparent), var(--nuit); }
+.contact { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: end; }
+.coordonnees h3 { font: 300 1.4rem/1.2 var(--fin); color: var(--creme); }
+.mail { display: inline-block; margin: 14px 0 34px; font: 500 clamp(1.55rem, 2.9vw, 3.1rem)/1.12 var(--titre); color: #fff6e8; border-bottom: 1px solid currentColor; }
+.boutons { display: flex; flex-wrap: wrap; gap: 14px; }
+.bouton { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px 13px; font: 400 1.1rem/1 var(--fin); color: var(--creme); border: 1px solid var(--creme); transition: background .25s, color .25s; }
+.bouton-cv, .bouton:hover { background: var(--creme); color: var(--brun); }
+.bouton-cv:hover { background: #fff; }
+.carte { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--brun); color: var(--ambre); }
+.carte .icone { width: 44px; height: 44px; }
+.carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+footer { padding: 26px var(--marge); font-size: .95rem; }
+
+@media (max-width: 900px) {
+    .nav { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+    .nav::before { position: fixed; top: auto; bottom: 56px; }
+    .presentation { grid-template-columns: 1fr; gap: 0; }
+    .portrait { width: 230px; }
+    .etapes { grid-template-columns: 1fr; }
+    .etape { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start; }
+    .etape img { margin: 0; width: 100%; }
+    .domaine { grid-template-columns: 1fr; }
+    .projet { flex-basis: 66vw; }
+    .lames { display: grid; grid-template-columns: 1fr; height: auto; }
+    .loisir { min-height: 300px; }
+    .loisir > img { opacity: .9; }
+    .loisir::after { background: linear-gradient(transparent 12%, rgb(11 5 4 / .82) 52%, rgb(11 5 4 / .95)); }
+    .contact { grid-template-columns: 1fr; }
 }
-
-/* Menu */
-.feu .menu {
-    background: rgba(24, 9, 5, 0.82);
-    border: 1px solid var(--filet);
+@media (min-width: 560px) and (max-width: 900px) { .projet { flex-basis: 38vw; } .lames { grid-template-columns: 1fr 1fr; } .loisir-texte { width: 100%; } }
+@media (max-aspect-ratio: 5/8) {
+    .scene { --l: max(100vw, calc((100svh - 58px) * .5556)); width: var(--l); aspect-ratio: 900 / 1620; }
+    h1 { --u: min(1vw, .47svh); }
+    h1 span.prenom, h1 span.nom, h1 span.poste { left: var(--marge); right: auto; }
+    .prenom { top: 3.5%; font-size: calc(var(--u) * 15); }
+    .nom { top: calc(3.5% + var(--u) * 14.6); font-size: calc(var(--u) * 14); font-weight: 300; }
+    .poste { top: calc(3.5% + var(--u) * 31); font-size: calc(var(--u) * 5.8); }
 }
-
-.feu .menu a {
-    padding-top: 12px;
-    padding-bottom: 8px;
-    font-size: 16px;
-    font-weight: 400;
-}
-
-.feu .menu .menu-cv {
-    background: var(--metal);
-    color: var(--nuit);
-    font-weight: 600;
-}
-
-/* Intro : le portrait au centre, comme le flacon, un mot de chaque côté */
-.feu .intro {
-    --sol: 20%;
-    display: block;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    overflow: hidden;
-    background:
-        linear-gradient(0deg, var(--nuit), transparent 30%),
-        radial-gradient(circle at 100% 0, #FCD689, #DC822A 22%, #6B340F 50%, var(--nuit) 85%);
-}
-
-#flammes {
-    --sol: 20%;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-}
-
-#flammes.prete {
-    opacity: 1;
-}
-
-.feu .intro::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 14%;
-    background: linear-gradient(0deg, var(--nuit), transparent);
-}
-
-.feu .martinpp {
-    position: absolute;
-    inset: auto auto var(--sol) 50%;
-    width: min(44vw, 74vh, 660px);
-    height: auto;
-    transform: translateX(-56%); /* le visage est un peu à droite dans l'image */
-    -webkit-box-reflect: below 0 linear-gradient(transparent 62%, rgba(0, 0, 0, 0.35));
-}
-
-.feu .intro h1 {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    font-size: clamp(60px, 7.8vw, 142px);
-    line-height: 1;
-    pointer-events: none;
-}
-
-.feu .intro h1 span {
-    position: absolute;
-}
-
-.feu .intro-name {
-    top: 118px;
-    left: 0;
-    right: 0;
-    margin: 0;
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: clamp(20px, 1.7vw, 28px);
-    font-weight: 400;
-    letter-spacing: 0.3em;
-    text-align: center;
-    text-indent: 0.3em;
-    text-transform: uppercase;
-    color: var(--creme);
-}
-
-.feu .intro-charge,
-.feu .intro-seo {
-    top: 31%;
-    padding-top: 0.25em; /* place pour l'accent */
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.feu .intro-charge {
-    right: calc(50% + min(12.5vw, 21vh, 190px));
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: transparent;
-    background: var(--metal);
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-
-.feu .intro-seo {
-    left: calc(50% + min(12.5vw, 21vh, 190px));
-    margin-top: 0.04em;
-    font-family: 'Josefin Sans', sans-serif;
-    font-weight: 300;
-    letter-spacing: 0.02em;
-    color: #FFF3D8;
-}
-
-/* Sections : une seule nuit, éclairée par des lueurs */
-.feu .bande {
-    color: var(--creme);
-}
-
-.feu .bande h2,
-.feu #projets h2 {
-    width: fit-content;
-    max-width: 100%;
-    padding-top: 0.12em;
-    font-size: clamp(38px, 6.6vw, 104px);
-    line-height: 1.05;
-    color: transparent;
-    background: var(--metal);
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-
-.feu #apropos { background: radial-gradient(60% 60% at 100% 20%, #7A3C12, transparent), radial-gradient(50% 50% at 0 100%, #4A1518, transparent), var(--nuit); }
-.feu #competences { background: radial-gradient(70% 50% at 0 40%, #5B2510, transparent), var(--nuit); }
-.feu #projets { background: radial-gradient(60% 45% at 100% 30%, #8A4715, transparent), radial-gradient(60% 40% at 0 90%, #451218, transparent), var(--nuit); }
-.feu #hobbies { background: radial-gradient(70% 40% at 50% 0, #5B2510, transparent), var(--nuit); }
-
-/* À propos */
-.feu .apropos-intro .apropos-accroche {
-    font-size: clamp(26px, 3.1vw, 46px);
-    font-weight: 300;
-    line-height: 1.32;
-}
-
-.feu .parcours-grille {
-    gap: clamp(28px, 4vw, 64px);
-}
-
-.feu .parcours {
-    display: block;
-    border-radius: 0;
-    border-top: 1px solid var(--ambre);
-    background: none;
-    color: var(--creme);
-}
-
-.feu .parcours img {
-    height: 190px;
-    padding: 28px 0 0;
-    background: none;
-    object-fit: contain;
-    object-position: 0 100%;
-}
-
-.feu .parcours p {
-    padding: 26px 0 0;
-    font-size: 19px;
-    font-weight: 400;
-}
-
-/* Compétences : la carte SEO porte les volutes de l'étiquette */
-.feu .skill-card {
-    border: 1px solid var(--filet);
-    border-radius: 6px;
-    background: rgba(252, 180, 90, 0.06);
-    color: var(--creme);
-}
-
-.feu .skill-card.seo {
-    border-color: var(--ambre);
-    background: linear-gradient(90deg, rgba(18, 7, 4, 0.1), rgba(18, 7, 4, 0.72) 45%), url(img/volutes.webp) center / cover;
-}
-
-.feu .skill-card-title {
-    font-size: clamp(20px, 1.65vw, 24px);
-    color: var(--or);
-}
-
-.feu .skill-card.seo .skill-card-title {
-    font-size: clamp(52px, 6.4vw, 92px);
-    color: #FFF3D8;
-}
-
-.feu .skill-badge,
-.feu .skill-card.cms .skill-badge {
-    padding: 10px 15px 6px;
-    border-color: var(--filet);
-    border-radius: 3px;
-    background: rgba(18, 7, 4, 0.55);
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 17px;
-    font-weight: 400;
-}
-
-.feu .skill-badge:hover {
-    background: var(--bordeaux);
-}
-
-/* Projets */
-.feu .projet,
-.feu .projet:hover {
-    color: var(--creme);
-}
-
-.feu .projet {
-    padding: 0;
-    border-radius: 0;
-    background: none;
-}
-
-.feu .projet-image {
-    border-radius: 6px;
-    -webkit-box-reflect: below 2px linear-gradient(transparent 86%, rgba(0, 0, 0, 0.28));
-}
-
-.feu .projet:hover .projet-image {
-    box-shadow: 0 0 60px rgba(246, 130, 40, 0.45);
-}
-
-.feu .projet-texte {
-    padding: 52px 0 24px;
-}
-
-.feu .projet .dates {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 19px;
-    color: var(--ambre);
-}
-
-.feu .projet h3 {
-    font-size: 24px;
-    line-height: 1.15;
-}
-
-.feu .projet.mks h3,
-.feu .projet.vdl h3 {
-    font-size: clamp(26px, 3vw, 44px);
-}
-
-.feu .projet h3 span {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 19px;
-    font-weight: 400;
-}
-
-/* Centres d'intérêt : grandes photos éclairées au feu, texte dans l'ombre */
-.feu .loisir {
-    position: relative;
-    justify-content: flex-end;
-    min-height: clamp(440px, 36vw, 520px);
-    border-radius: 6px;
-    background: var(--nuit);
-}
-
-.feu .loisir,
-.feu .loisir:hover {
-    color: var(--creme);
-}
-
-.feu .loisir:hover {
-    box-shadow: 0 0 60px rgba(246, 130, 40, 0.4);
-}
-
-.feu .loisir-visuel {
-    position: absolute;
-    inset: 0;
-    display: block;
-    height: auto;
-    background: none;
-}
-
-.feu .loisir-visuel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, #160804 12%, rgba(22, 8, 4, 0.9) 42%, rgba(120, 45, 10, 0.12) 80%);
-}
-
-.feu .objet {
-    all: unset;
-}
-
-.feu .objet::before,
-.feu .objet::after {
-    display: none;
-}
-
-.feu .objet img {
-    all: unset;
-    position: absolute;
-    inset: 0 0 30%;
-    display: block;
-    width: 100%;
-    height: 70%;
-    object-fit: cover;
-    overflow: clip;
-    -webkit-mask-image: linear-gradient(#000 55%, transparent);
-    mask-image: linear-gradient(#000 55%, transparent);
-    filter: sepia(0.65) hue-rotate(-14deg) saturate(1.7) brightness(0.85);
-    transition: filter 0.4s ease;
-}
-
-.feu .loisir:hover .objet img {
-    filter: none;
-}
-
-.feu .loisir h3,
-.feu .loisir p {
-    position: relative;
-}
-
-.feu .loisir h3 {
-    font-size: clamp(27px, 2.5vw, 36px);
-    color: var(--or);
-}
-
-.feu .loisir p {
-    min-height: 8.6em;
-    margin-bottom: 14px;
-    font-size: 18px;
-    line-height: 1.45;
-}
-
-/* Me trouver */
-.feu #contact {
-    background: linear-gradient(90deg, rgba(18, 7, 4, 0.9) 30%, rgba(18, 7, 4, 0.45)), url(img/volutes.webp) center / cover;
-}
-
-.feu .contact-liens h3 {
-    font-family: 'Josefin Sans', sans-serif;
-    font-weight: 400;
-}
-
-.feu .contact-mail {
-    font-weight: 300;
-    text-decoration-thickness: 1px;
-}
-
-.feu .bouton {
-    border-width: 1px;
-    border-radius: 6px;
-    padding-top: 18px;
-    font-weight: 600;
-}
-
-.feu .bouton-plein {
-    border-color: transparent;
-    background: var(--metal);
-}
-
-.feu #map {
-    border-radius: 6px;
-    background: var(--bordeaux);
-    color: var(--ambre);
-}
-
-.feu #map iframe {
-    filter: sepia(0.7) saturate(1.3) brightness(0.85);
-}
-
-.feu .copyright-footer {
-    background: var(--nuit);
-}
-
-.feu .copyright-footer p {
-    font-size: 16px;
-}
-
-@media (max-width: 991px) {
-    .feu .intro {
-        height: 100svh;
-        min-height: 640px;
-        max-height: 1000px;
-    }
-
-    .feu .martinpp {
-        width: min(104vw, 48vh);
-    }
-
-    .feu .intro h1 {
-        font-size: clamp(60px, 17.5vw, 112px);
-    }
-
-    .feu .intro-name {
-        top: 104px;
-    }
-
-    .feu .intro-charge,
-    .feu .intro-seo {
-        left: 0;
-        right: 0;
-        width: fit-content;
-        margin: 0 auto;
-    }
-
-    .feu .intro-charge { top: 128px; }
-    .feu .intro-seo { top: calc(128px + 0.95em); }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

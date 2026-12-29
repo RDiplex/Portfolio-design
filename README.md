@@ -12,10 +12,10 @@ Pour revenir à une version : `git checkout <commit> -- .`
 
 ## Pistes graphiques
 
-Dans `pistes/`, une page par piste. Mêmes textes, mêmes balises et mêmes liens que l'accueil, seul le visuel change.
+Dans `pistes/`, une page par piste. Mêmes textes, mêmes balises et mêmes liens que l'accueil. Chaque page a son propre balisage, sa feuille CSS et son script : rien n'est repris de « Couches colorées ». Les décors et les flacons ont été modélisés et rendus en 3D (Blender).
 
 | Piste | Ambiance |
 |---|---|
-| `play-with-fire.html` | Brun fumé, ambre, bordeaux et or ; flammes et reflet au sol (WebGL) |
-| `my-hero.html` | Velours bleu nuit, bleu électrique, capuchons dorés, titres verticaux |
-| `blue-suit.html` | Béton clair, tissu marine, pomme verte et pamplemousse |
+| `play-with-fire.html` | Pièce noire, sol laqué, lueur ambrée ; flammes animées (WebGL), projets à faire défiler, lames qui s'éclairent |
+| `my-hero.html` | Velours bleu nuit et or ; un flacon fixe tourne avec la page et affiche le titre de la section |
+| `blue-suit.html` | Béton en plein soleil, table marine, pomme et pamplemousse ; compétences en échantillons de tissu |

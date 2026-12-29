@@ -1,4 +1,4 @@
-// Piste « Play with Fire » : flammes floues, halo ambré et reflet au sol (WebGL, sans bibliothèque)
+// Piste « Play with Fire » : flammes sur le décor (WebGL, sans bibliothèque), menu et lames
 
 const toile = document.getElementById('flammes');
 const gl = toile.getContext('webgl', { antialias: false });
@@ -22,55 +22,43 @@ float bruit(vec2 p) {
 
 // Une langue de feu posée en c, de largeur et hauteur d
 float flamme(vec2 uv, vec2 c, vec2 d, float graine) {
-    d.x *= clamp(taille.x / taille.y / 1.3, .5, 1.); // plus fines sur mobile
     vec2 p = (uv - c) / d;
     float y = clamp(p.y, 0., 1.);
     p.x += ((bruit(vec2(p.y * 2.2 - temps * 1.1, graine)) - .5) * 1.3 + vent * 1.2) * y;
-    p.x += (bruit(vec2(p.y * 5. - temps * 2., graine + 9.)) - .5) * .35 * y;
+    p.x += (bruit(vec2(p.y * 5. - temps * 2., graine + 9.)) - .5) * .7 * y;
     float haut = .8 + .35 * bruit(vec2(temps * .9, graine + 4.));
     y = p.y / haut;
     float largeur = pow(max(y, 0.), .42) * pow(max(1. - y, 0.), .8) * 1.25;
-    return smoothstep(0., .55, largeur - abs(p.x)) * smoothstep(0., .1, y);
+    // Le cœur vacille : des creux sombres remontent dans la flamme
+    float creux = .55 + .75 * bruit(vec2(p.x * 2.6 + graine, p.y * 3. - temps * 1.7));
+    return smoothstep(0., .8, largeur - abs(p.x)) * smoothstep(0., .3, y) * creux;
 }
 
+// Trois langues de feu, à gauche du flacon
 vec3 scene(vec2 uv, float ratio) {
-    // Halo ambré venu d'en haut à droite, sur un fond brun
-    float h = length((uv - vec2(ratio * 1.02, 1.05)) * vec2(.75, .95) / max(ratio * .62, .42));
-    vec3 c = mix(vec3(.99, .84, .54), vec3(.90, .52, .15), smoothstep(0., .32, h));
-    c = mix(c, vec3(.47, .23, .06), smoothstep(.25, .72, h));
-    c = mix(c, vec3(.075, .032, .016), smoothstep(.6, 1.25, h));
-    float x = min(ratio, 1.9);
-    float f = flamme(uv, vec2(x * .07, sol - .02), vec2(.12, .42), 1.)
-            + flamme(uv, vec2(x * .15, sol - .02), vec2(.09, .30), 5.) * .95
-            + flamme(uv, vec2(x * -.01, sol - .02), vec2(.11, .32), 11.) * .8;
+    float l = ratio > 1. ? 1. : .62, x = ratio > 1. ? ratio * .115 : ratio * .16;
+    float f = flamme(uv, vec2(x, sol - .03), vec2(.17, .50) * l, 1.)
+            + flamme(uv, vec2(x + .085 * l, sol - .03), vec2(.12, .36) * l, 5.) * .95
+            + flamme(uv, vec2(x - .09 * l, sol - .03), vec2(.15, .40) * l, 11.) * .8;
     f = min(f, 1.25);
-    c += vec3(1., .20, .03) * smoothstep(0., .5, f) * .62;
-    c += vec3(.75, .48, .08) * smoothstep(.3, .9, f) * .85;
-    c += vec3(.25, .30, .28) * smoothstep(.7, 1.2, f);
-    // Lueur autour du feu
-    c += vec3(.30, .09, .015) * exp(-length((uv - vec2(x * .09, sol + .18)) * vec2(1.6, 1.2)) * 3.2);
-    return c;
+    return vec3(1., .22, .03) * smoothstep(0., .5, f) * .75
+         + vec3(.6, .50, .10) * smoothstep(.3, .9, f) * .85
+         + vec3(.2, .28, .26) * smoothstep(.7, 1.2, f);
 }
 
 void main() {
     vec2 uv = gl_FragCoord.xy / taille.y;
     float ratio = taille.x / taille.y;
-    vec3 c;
-    if (uv.y < sol) {
-        // Le sol noir laqué renvoie la scène, assombrie
-        vec2 r = vec2(uv.x + (bruit(vec2(uv.y * 90., temps * .3)) - .5) * .006, 2. * sol - uv.y);
-        c = scene(r, ratio) * mix(.16, .52, uv.y / sol);
-    } else {
-        c = scene(uv, ratio);
-        c *= mix(.72, 1., smoothstep(0., .02, uv.y - sol));
-    }
+    // Le sol laqué renvoie les flammes, assombries
+    vec3 c = uv.y < sol
+        ? scene(vec2(uv.x + (bruit(vec2(uv.y * 90., temps * .3)) - .5) * .006, 2. * sol - uv.y), ratio) * mix(.05, .34, uv.y / sol)
+        : scene(uv, ratio);
     // Braises
     for (float i = 0.; i < 14.; i++) {
         float v = fract(temps * (.035 + .03 * hasard(vec2(i, 2.))) + hasard(vec2(i, 3.)));
-        vec2 b = vec2(ratio * .5 * hasard(vec2(i, 1.)) + sin(temps * .6 + i * 2.) * .03 + vent * v * .4, sol + v * .85);
-        c += vec3(1., .5, .12) * smoothstep(.0045, .0, length(uv - b)) * sin(v * 3.14);
+        vec2 b = vec2(ratio * .42 * hasard(vec2(i, 1.)) + sin(temps * .6 + i * 2.) * .03 + vent * v * .3, sol + v * .7);
+        c += vec3(1., .5, .12) * smoothstep(.004, .0, length(uv - b)) * sin(v * 3.14);
     }
-    c += (hasard(gl_FragCoord.xy) - .5) * .02;
     gl_FragColor = vec4(c, 1.);
 }`;
 
@@ -102,10 +90,9 @@ if (gl) {
             gl.uniform2f(uTaille, toile.width, toile.height);
             gl.uniform1f(uTemps, fixe ? 3 : t / 1000);
             gl.uniform1f(uVent, vent);
-            // Hauteur du sol : la même que dans le CSS (--sol)
-            gl.uniform1f(uSol, parseFloat(getComputedStyle(toile).getPropertyValue('--sol')) / 100);
+            // Hauteur de l'horizon dans l'image du décor (paysage ou portrait)
+            gl.uniform1f(uSol, toile.width > toile.height ? 0.225 : 0.295);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
-            toile.classList.add('prete');
             if (visible && !document.hidden && !fixe) image = requestAnimationFrame(dessiner);
         }
 
@@ -125,8 +112,26 @@ if (gl) {
         document.addEventListener('visibilitychange', relancer);
 
         // La souris fait pencher les flammes
-        document.querySelector('.intro').addEventListener('pointermove', (e) => {
+        document.querySelector('.ouverture').addEventListener('pointermove', (e) => {
             if (e.pointerType === 'mouse') cible = e.clientX / innerWidth - 0.4;
         });
     }
 }
+
+// Lames : une seule ouverte, au survol ou au clavier
+const lames = [...document.querySelectorAll('.loisir')];
+const ouvrir = (l) => lames.forEach((x) => x.classList.toggle('ouvert', x === l));
+lames.forEach((l) => ['pointerenter', 'focus'].forEach((e) => l.addEventListener(e, () => ouvrir(l))));
+ouvrir(lames[0]);
+
+// Menu : section en cours et progression de la mèche
+const liens = [...document.querySelectorAll('.nav a[href^="#"]')];
+const sections = liens.map((a) => document.querySelector(a.hash));
+function suivre() {
+    const i = sections.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * 0.5);
+    liens.forEach((a, n) => a.classList.toggle('ici', n === i));
+    document.querySelector('.nav').style.setProperty('--lu', scrollY / (document.documentElement.scrollHeight - innerHeight));
+}
+addEventListener('scroll', suivre, { passive: true });
+addEventListener('resize', suivre);
+suivre();

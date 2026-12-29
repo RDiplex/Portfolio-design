@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
-  <!-- Deux pages reliées -->
-  <g transform="rotate(-7 110 100)"><rect x="34" y="34" width="150" height="130" rx="16" fill="#F3DDB8"/><path d="M34 50a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v12H34z" fill="#8E2230"/><circle cx="52" cy="48" r="5" fill="#F3DDB8"/><circle cx="68" cy="48" r="5" fill="#F3DDB8"/><path d="M54 86h86M54 106h108M54 126h70" stroke="#D0A66C" stroke-width="9" stroke-linecap="round"/><path d="M54 106h52" stroke="#C9741F" stroke-width="9" stroke-linecap="round"/></g>
-  <g transform="rotate(6 290 150)"><rect x="216" y="84" width="150" height="130" rx="16" fill="#F3DDB8"/><path d="M216 100a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v12H216z" fill="#C9741F"/><circle cx="234" cy="98" r="5" fill="#F3DDB8"/><circle cx="250" cy="98" r="5" fill="#F3DDB8"/><rect x="276" y="128" width="70" height="66" rx="10" fill="#F6A848"/><path d="M276 176l24-24 20 18 10-9 16 14v9a10 10 0 0 1-10 10h-50a10 10 0 0 1-10-10z" fill="#C8772A"/></g>
-  <!-- Maillons -->
-  <g fill="none" stroke-width="17" transform="rotate(24 204 138)"><rect x="122" y="112" width="92" height="50" rx="25" stroke="#4A2412"/><rect x="192" y="112" width="92" height="50" rx="25" stroke="#8C4A22"/><path d="M189 162a25 25 0 0 0 25-25" stroke="#4A2412"/></g>
-</svg>

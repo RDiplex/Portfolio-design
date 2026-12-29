@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
-  <!-- Livres -->
-  <path d="M84 196h232a10 10 0 0 1 10 10v34H84z" fill="#8E2230"/><path d="M96 208h230v20H96a10 10 0 0 1 0-20z" fill="#F3DDB8"/><path d="M104 218h222" stroke="#D0A66C" stroke-width="3"/>
-  <path d="M104 152h208v44H104a22 22 0 0 1 0-44z" fill="#C9741F"/><path d="M108 163h204v22H108a11 11 0 0 1 0-22z" fill="#F3DDB8"/><path d="M112 174h200" stroke="#D0A66C" stroke-width="3"/>
-  <!-- Toque -->
-  <path d="M136 92v38c0 14 30 24 66 24s66-10 66-24V92z" fill="#4A2412"/><path d="M202 154c36 0 66-10 66-24V92l-66 28z" fill="#2E1409"/>
-  <path d="M202 26 330 78 202 130 74 78z" fill="#70391B"/><path d="M202 26 330 78 202 84 74 78z" fill="#8C4A22"/>
-  <path d="M202 78l92 20v44" fill="none" stroke="#FCD689" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="202" cy="78" r="8" fill="#FCD689"/><path d="M286 140h16l5 34h-26z" fill="#FCD689"/><path d="M294 140h8l5 34h-13z" fill="#D98B32"/>
-</svg>
