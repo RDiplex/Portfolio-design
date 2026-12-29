@@ -110,7 +110,7 @@ a:hover {
 
    Chaque section est une bande pleine largeur, dans sa couleur :
    À propos rouge, Compétences jaune, Projets bleu, Centres d'intérêt pêche, Me trouver rouge.
-   La scène 3D de l'intro et l'inclinaison des cartes sont dans accueil.js.
+   Le mouvement des formes de l'intro et l'inclinaison des cartes sont dans accueil.js.
    =========================================== */
 
 .page-accueil {
@@ -220,6 +220,7 @@ a:hover {
     margin: 0 auto;
     padding-left: clamp(20px, 4vw, 56px);
     padding-bottom: var(--arrondi);
+    overflow: visible;
 }
 
 .intro h1 {
@@ -244,31 +245,52 @@ a:hover {
     color: var(--rouge);
 }
 
-.intro-scene {
+/* --mx et --my : position de la souris, de -0.5 à 0.5, donnée par accueil.js */
+.intro-visuel {
+    --mx: 0;
+    --my: 0;
     position: relative;
-    align-self: stretch;
+    justify-self: center;
+    width: min(74%, 56vh, 460px);
+    aspect-ratio: 418 / 450;
 }
 
-.martinpp {
-    position: absolute;
-    left: 40%;
-    top: 47%;
-    width: min(56%, 50vh, 440px);
-    height: auto;
-    transform: translate(-50%, -50%);
-}
-
-#scene {
+.martinpp,
+.intro-formes {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    opacity: 0;
-    transition: opacity 0.6s ease;
 }
 
-#scene.prete {
-    opacity: 1;
+.intro-formes {
+    overflow: visible;
+}
+
+/* Chaque couche suit la souris un peu plus que la précédente */
+.intro-formes g {
+    transform: translate(calc(var(--mx) * var(--suivi)), calc(var(--my) * var(--suivi)));
+    transition: transform 0.5s ease-out;
+}
+
+.intro-formes g:nth-of-type(1) { --suivi: 70px; }
+.intro-formes g:nth-of-type(2) { --suivi: 50px; }
+.intro-formes g:nth-of-type(3) { --suivi: 32px; }
+.intro-formes g:nth-of-type(4) { --suivi: 16px; }
+
+.intro-formes use {
+    transform-origin: 209px 225px;
+    animation: flotter 14s ease-in-out infinite alternate;
+}
+
+.forme-peche { fill: var(--peche); --taille: 1.5; --de: 34deg; --a: 20deg; }
+.forme-rouge { fill: var(--rouge); --taille: 1.38; --de: 14deg; --a: 26deg; }
+.forme-jaune { fill: var(--jaune); --taille: 1.23; --de: 14deg; --a: 4deg; }
+.forme-bleue { fill: var(--bleu); --taille: 1.1; --de: -2deg; --a: 7deg; }
+
+@keyframes flotter {
+    from { transform: rotate(var(--de)) scale(var(--taille)); }
+    to { transform: rotate(var(--a)) scale(var(--taille)); }
 }
 
 /* Bandes : chacune recouvre le bas de la précédente avec ses coins arrondis */
@@ -293,27 +315,59 @@ a:hover {
 #hobbies { background: var(--peche); }
 #contact { background: var(--rouge); color: var(--beige); padding-bottom: clamp(56px, 6vw, 96px); }
 
-/* À propos : une accroche en grand, puis trois colonnes */
-.apropos-texte {
+/* À propos : une accroche illustrée, puis trois cartes */
+.apropos-intro {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(28px, 4vw, 56px);
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    margin-bottom: clamp(48px, 6vw, 88px);
 }
 
-.apropos-texte p {
+.apropos-intro img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.apropos-intro .apropos-accroche {
     margin: 0;
-    font-size: 18px;
-    line-height: 1.65;
-}
-
-.apropos-texte .apropos-accroche {
-    grid-column: 1 / -1;
-    max-width: 24em;
-    margin-bottom: clamp(8px, 2vw, 32px);
-    font-size: clamp(25px, 3.3vw, 46px);
+    font-size: clamp(25px, 3.1vw, 44px);
     font-weight: 700;
     line-height: 1.25;
     text-wrap: pretty;
+}
+
+.parcours-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.parcours {
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--beige);
+    color: var(--encre);
+}
+
+/* L'illustration est posée sur le bas de son aplat de couleur */
+.parcours img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 28px 28px 0;
+    background: var(--jaune);
+}
+
+.parcours.solaire img { background: var(--bleu); }
+.parcours.liens img { padding: 14px 28px; background: var(--peche); }
+
+.parcours p {
+    margin: 0;
+    padding: 26px 28px 32px;
+    font-size: 17px;
+    line-height: 1.6;
 }
 
 /* Compétences */
@@ -325,30 +379,43 @@ a:hover {
 
 .skill-card {
     grid-column: span 4;
-    padding: clamp(24px, 2.6vw, 36px);
+    padding: clamp(24px, 2vw, 28px);
     border-radius: 28px;
     background: var(--beige);
 }
 
-.skill-card.seo { grid-column: span 7; background: var(--encre); color: var(--beige); }
-.skill-card.analytics { grid-column: span 5; background: var(--rouge); color: var(--beige); }
+.skill-card.seo { grid-column: 1 / -1; background: var(--encre); color: var(--beige); }
+.skill-card.analytics { background: var(--rouge); color: var(--beige); }
 .skill-card.cms { background: var(--bleu); color: white; }
 .skill-card.conversion { background: var(--peche); }
-.skill-card.management { grid-column: span 5; background: var(--peche); }
-.skill-card.soft { grid-column: span 7; }
+.skill-card.management { background: var(--encre); color: var(--beige); }
 
 .skill-card-title {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 24px;
-    font-size: clamp(28px, 2.6vw, 36px);
-    line-height: 1;
+    margin-bottom: 20px;
+    font-size: clamp(24px, 2.1vw, 30px);
+    line-height: 1.1;
 }
 
 .skill-card.seo .skill-card-title {
     font-size: clamp(56px, 7vw, 104px);
     color: var(--jaune);
+}
+
+/* SEO : titre à gauche, badges à droite */
+@media (min-width: 992px) {
+    .skill-card.seo {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: clamp(32px, 5vw, 72px);
+    }
+
+    .skill-card.seo .skill-card-title {
+        margin: 0;
+    }
 }
 
 .skill-badges {
@@ -359,7 +426,7 @@ a:hover {
 
 /* Badges translucides : effet verre, dans la couleur du texte de la carte */
 .skill-badge {
-    padding: 8px 16px;
+    padding: 7px 14px;
     border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
     border-radius: 50px;
     background: color-mix(in srgb, currentColor 10%, transparent);
@@ -486,48 +553,257 @@ a:hover {
     font-size: clamp(36px, 4vw, 56px);
 }
 
-/* Centres d'intérêt */
+/* Centres d'intérêt : chaque photo est dans l'objet qui va avec le thème */
 .loisirs-grille {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(36px, 4vw, 56px) 20px;
+    gap: 20px;
 }
 
 .loisir {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--beige);
+    transition: box-shadow 0.25s ease-out;
 }
 
-.loisir img {
+.loisir:hover {
+    box-shadow: 0 24px 40px rgba(120, 50, 20, 0.3);
+}
+
+.loisir-visuel {
+    display: grid;
+    grid-template: 100% / 100%; /* les objets se calent sur la hauteur de la carte */
+    place-items: center;
+    height: clamp(250px, 23vw, 310px);
+    background: var(--fond);
+}
+
+.loisir.hardware { --fond: var(--bleu); }
+.loisir.cinema { --fond: var(--rouge); }
+.loisir.musique { --fond: var(--jaune); }
+.loisir.jeuxvideo { --fond: var(--jaune); }
+.loisir.sport { --fond: var(--bleu); }
+.loisir.automobile { --fond: var(--rouge); }
+
+.objet {
+    position: relative;
+    width: 72%;
+    max-width: 300px;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+}
+
+.objet img {
+    position: relative;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 28px;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
 }
 
-.loisir:hover img {
-    box-shadow: 0 24px 40px rgba(120, 50, 20, 0.35);
+.objet::before,
+.objet::after {
+    content: '';
+    position: absolute;
+}
+
+/* Hardware : un écran sur son pied */
+.hardware .objet { margin-bottom: 38px; }
+
+.hardware img {
+    border: 9px solid var(--encre);
+    border-bottom-width: 20px;
+    border-radius: 14px;
+}
+
+.hardware .objet::before {
+    top: 99%;
+    left: 42%;
+    width: 16%;
+    height: 28px;
+    background: #0F0B0A;
+}
+
+.hardware .objet::after {
+    top: calc(99% + 26px);
+    left: 29%;
+    width: 42%;
+    height: 11px;
+    border-radius: 11px 11px 0 0;
+    background: var(--encre);
+}
+
+/* Cinéma : un morceau de pellicule */
+.cinema .objet {
+    width: 100%;
+    max-width: none;
+    padding: 30px 0;
+    background: var(--encre);
+    rotate: -5deg;
+    scale: 1.06;
+}
+
+.cinema img {
+    width: 64%;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.cinema .objet::before,
+.cinema .objet::after {
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: repeating-linear-gradient(90deg, transparent 0 9px, var(--beige) 9px 27px, transparent 27px 36px);
+}
+
+.cinema .objet::before { top: 8px; }
+.cinema .objet::after { bottom: 8px; }
+
+/* Musique : un vinyle qui sort de sa pochette */
+.musique .objet {
+    width: auto;
+    height: 74%;
+    aspect-ratio: 1;
+    translate: -20% 0;
+}
+
+.musique img {
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    box-shadow: 6px 0 14px rgba(33, 26, 23, 0.35);
+}
+
+.musique .objet::before {
+    inset: 3%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--jaune) 0 4%, var(--rouge) 4.5% 17%, transparent 17.5%),
+        conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.22) 12%, transparent 17% 58%, rgba(255, 255, 255, 0.22) 62%, transparent 67%),
+        repeating-radial-gradient(circle, #211A17 0 3px, #38302b 3.5px 4px);
+    transform: translateX(46%);
+    transition: transform 0.5s ease-out;
+}
+
+.musique:hover .objet::before {
+    transform: translateX(56%) rotate(120deg);
+}
+
+/* Jeux vidéo : une console portable */
+.jeuxvideo .objet {
+    width: 88%;
+    max-width: 360px;
+    padding: 12px 58px;
+    border-radius: 44px;
+    background: linear-gradient(90deg, var(--bleu) 48px, var(--encre) 48px calc(100% - 48px), var(--rouge) calc(100% - 48px));
+}
+
+.jeuxvideo img {
+    border-radius: 6px;
+}
+
+/* Sticks et boutons */
+.jeuxvideo .objet::before,
+.jeuxvideo .objet::after {
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    background:
+        radial-gradient(circle at 50% 30%, var(--encre) 0 12px, transparent 12.5px),
+        radial-gradient(circle at 50% 59%, var(--beige) 0 4.5px, transparent 5px),
+        radial-gradient(circle at 50% 77%, var(--beige) 0 4.5px, transparent 5px),
+        radial-gradient(circle at 27% 68%, var(--beige) 0 4.5px, transparent 5px),
+        radial-gradient(circle at 73% 68%, var(--beige) 0 4.5px, transparent 5px);
+}
+
+.jeuxvideo .objet::before { left: 0; }
+.jeuxvideo .objet::after { right: 0; transform: rotate(180deg); }
+
+/* Sport : une médaille et son ruban */
+.sport .loisir-visuel { place-items: end center; }
+
+.sport .objet {
+    width: auto;
+    height: 72%;
+    margin-bottom: 20px;
+    aspect-ratio: 1;
+}
+
+.sport img {
+    height: 100%;
+    aspect-ratio: 1;
+    border: 11px solid var(--jaune);
+    border-radius: 50%;
+    outline: 4px solid #D9A90A;
+    outline-offset: -13px;
+}
+
+.sport .objet::before {
+    bottom: 88%;
+    left: 50%;
+    width: 84px;
+    height: 120px;
+    background: linear-gradient(90deg, var(--rouge) 0 33%, var(--beige) 33% 67%, var(--rouge) 67%);
+    clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%);
+    transform: translateX(-50%);
+}
+
+.sport .objet::after {
+    bottom: 97%;
+    left: 50%;
+    z-index: 1;
+    width: 46px;
+    height: 16px;
+    border-radius: 8px;
+    background: #D9A90A;
+    transform: translateX(-50%);
+}
+
+/* Automobile : un rétroviseur */
+.automobile .objet {
+    width: 80%;
+    max-width: 330px;
+    margin-top: 34px;
+}
+
+.automobile img {
+    aspect-ratio: 2 / 1;
+    border: 11px solid var(--encre);
+    border-radius: 34px 34px 62px 62px / 34px 34px 76px 76px;
+    object-position: 50% 62%;
+}
+
+.automobile .objet::before {
+    bottom: 97%;
+    left: 50%;
+    width: 26px;
+    height: 120px;
+    background: #0F0B0A;
+    transform: translateX(-50%);
+}
+
+/* Reflet du miroir */
+.automobile .objet::after {
+    inset: 11px;
+    border-radius: 24px 24px 52px 52px / 24px 24px 66px 66px;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.3) 22.5% 32%, transparent 32.5% 36%, rgba(255, 255, 255, 0.3) 36.5% 39%, transparent 39.5%);
 }
 
 .loisir h3 {
-    margin: 22px 0 8px;
-    font-size: clamp(36px, 3.6vw, 50px);
+    margin: 26px 28px 8px;
+    font-size: clamp(36px, 3.4vw, 48px);
     line-height: 1;
 }
 
 .loisir p {
-    max-width: 34em;
-    margin: 0;
+    margin: 0 28px 32px;
     font-size: 17px;
     line-height: 1.55;
-}
-
-/* Garde le logo du jeu hors du cadre */
-.loisir[href^="jeuxvideo"] img {
-    object-position: 20% 50%;
 }
 
 /* Me trouver */
@@ -641,16 +917,9 @@ a:hover {
         margin-bottom: 0.35em;
     }
 
-    .intro-scene {
-        width: 100%;
-        max-width: 640px;
-        aspect-ratio: 1 / 1.08;
-        margin: 0 auto;
-    }
-
-    .martinpp {
-        top: 42%;
-        width: 62%;
+    .intro-visuel {
+        width: min(62%, 420px);
+        margin: clamp(80px, 21vw, 170px) auto clamp(72px, 19vw, 150px);
     }
 
     .menu {
@@ -659,19 +928,34 @@ a:hover {
         scrollbar-width: none;
     }
 
-    .apropos-texte {
+    .apropos-intro,
+    .parcours-grille {
         grid-template-columns: 1fr;
     }
 
-    .skill-card,
-    .skill-card.analytics,
-    .skill-card.management {
-        grid-column: span 6;
+    .apropos-intro img {
+        max-width: 420px;
     }
 
-    .skill-card.seo,
-    .skill-card.soft {
-        grid-column: span 12;
+    /* Illustration à gauche, texte à droite */
+    .parcours {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        align-items: stretch;
+    }
+
+    .parcours img {
+        height: 100%;
+        object-fit: contain;
+        object-position: 50% 100%;
+    }
+
+    .parcours p {
+        align-self: center;
+    }
+
+    .skill-card {
+        grid-column: span 6;
     }
 
     .projets-grille,
@@ -700,6 +984,14 @@ a:hover {
     .projets-grille,
     .loisirs-grille {
         grid-template-columns: 1fr;
+    }
+
+    .parcours {
+        display: block;
+    }
+
+    .parcours img {
+        height: auto;
     }
 
     .projet.mks,

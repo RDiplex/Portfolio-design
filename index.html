@@ -85,10 +85,16 @@
     <!-- Section Intro -->
     <section class="intro">
         <h1><span class="intro-name">Martin Houziaux</span> Chargé <span class="intro-seo">de SEO</span></h1>
-        <!-- Scène 3D : dessinée dans #scene par accueil.js. Sans 3D, la photo reste affichée seule -->
-        <div class="intro-scene">
+        <!-- La forme de la photo, reprise en couches aux couleurs du site -->
+        <div class="intro-visuel">
+            <svg class="intro-formes" viewBox="0 0 418 450" aria-hidden="true">
+                <defs><path id="forme" d="M411 225C409 246 405 267 398 286C392 306 382 325 371 343C359 360 346 377 329 391C313 404 293 415 273 423C253 431 231 435 209 438C187 441 162 444 139 440C116 436 90 428 71 414C53 401 37 378 26 358C15 337 11 313 7 291C4 268 3 246 6 225C9 204 16 183 24 165C33 147 46 130 59 116C71 101 86 89 101 77C117 65 133 55 151 45C169 36 187 26 209 19C231 12 258 -0 282 1C306 1 336 9 355 24C373 39 385 68 394 90C404 113 408 137 411 159C413 182 413 204 411 225Z"/></defs>
+                <g><use href="#forme" class="forme-peche"/></g>
+                <g><use href="#forme" class="forme-rouge"/></g>
+                <g><use href="#forme" class="forme-jaune"/></g>
+                <g><use href="#forme" class="forme-bleue"/></g>
+            </svg>
             <img class="martinpp" src="img/Pp-pro2-fond.webp" width="418" height="450" alt="Photo de Martin Houziaux">
-            <canvas id="scene" aria-hidden="true"></canvas>
         </div>
     </section>
 
@@ -96,11 +102,24 @@
     <section class="bande" id="apropos">
         <div class="container">
             <h2 data-aos="fade-up">À propos</h2>
-            <div class="apropos-texte" data-aos="fade-up">
+            <div class="apropos-intro" data-aos="fade-up">
                 <p class="apropos-accroche">Professionnel du SEO avec près de 4 ans d'expérience, j'aime relever les défis pour positionner un site internet sur les moteurs de recherche. Je cherche toujours les astuces pour être premier !</p>
-                <p>Mon parcours en marketing digital, avec un MBA Expert à MyDigitalSchool Lille, m'a permis de construire une solide expertise en SEO et en stratégies d'acquisition.</p>
-                <p>Mon passage chez Mon Kit Solaire en tant que Chargé d'Acquisition SEO m'a permis de travailler sur l'optimisation technique, la création et l'optimisation de contenus, le netlinking ainsi que le suivi de la performance, avec une approche concrète et orientée résultats.</p>
-                <p>Aujourd'hui, je suis en recherche d'un poste dans le SEO. En 2025, j'ai aussi développé une activité entrepreneuriale axée sur le netlinking, qui m'a permis de pratiquer, tester et affiner mes méthodes.</p>
+                <img src="img/accueil/recherche.svg" width="520" height="420" alt="">
+            </div>
+
+            <div class="parcours-grille">
+                <div class="parcours formation" data-aos="fade-up" data-aos-delay="0">
+                    <img src="img/accueil/formation.svg" width="400" height="240" alt="" loading="lazy">
+                    <p>Mon parcours en marketing digital, avec un MBA Expert à MyDigitalSchool Lille, m'a permis de construire une solide expertise en SEO et en stratégies d'acquisition.</p>
+                </div>
+                <div class="parcours solaire" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/accueil/solaire.svg" width="400" height="240" alt="" loading="lazy">
+                    <p>Mon passage chez Mon Kit Solaire en tant que Chargé d'Acquisition SEO m'a permis de travailler sur l'optimisation technique, la création et l'optimisation de contenus, le netlinking ainsi que le suivi de la performance, avec une approche concrète et orientée résultats.</p>
+                </div>
+                <div class="parcours liens" data-aos="fade-up" data-aos-delay="200">
+                    <img src="img/accueil/liens.svg" width="400" height="240" alt="" loading="lazy">
+                    <p>Aujourd'hui, je suis en recherche d'un poste dans le SEO. En 2025, j'ai aussi développé une activité entrepreneuriale axée sur le netlinking, qui m'a permis de pratiquer, tester et affiner mes méthodes.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -283,38 +302,38 @@
             <h2 data-aos="fade-up">Centres d'intérêt</h2>
 
             <div class="loisirs-grille">
-                <a href="hardware.html" class="loisir" data-aos="fade-up" data-aos-delay="0">
-                    <img src="img/accueil/hardware.webp" width="900" height="675" alt="Bureau de Martin avec son PC et ses trois écrans" loading="lazy">
+                <a href="hardware.html" class="loisir hardware" data-aos="fade-up" data-aos-delay="0">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/hardware.webp" width="900" height="675" alt="Bureau de Martin avec son PC et ses trois écrans" loading="lazy"></div></div>
                     <h3>Hardware</h3>
                     <p>Passionné par l'assemblage et l'optimisation de PC. Je reste à l'affût des dernières innovations technologiques et j'aime comprendre le fonctionnement des composants.</p>
                 </a>
 
-                <a href="cinema.html" class="loisir" data-aos="fade-up" data-aos-delay="80">
-                    <img src="img/accueil/cinema.webp" width="747" height="420" alt="Affiche de Tron : L'Héritage" loading="lazy">
+                <a href="cinema.html" class="loisir cinema" data-aos="fade-up" data-aos-delay="80">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/cinema.webp" width="747" height="420" alt="Affiche de Tron : L'Héritage" loading="lazy"></div></div>
                     <h3>Cinéma</h3>
                     <p>Grand amateur de cinéma, je m'intéresse à tous les genres. J'apprécie particulièrement l'analyse des techniques narratives et visuelles.</p>
                 </a>
 
-                <a href="musique.html" class="loisir" data-aos="fade-up" data-aos-delay="160">
-                    <img src="img/accueil/musique.webp" width="900" height="408" alt="Artistes les plus écoutés par Martin sur Spotify" loading="lazy">
+                <a href="musique.html" class="loisir musique" data-aos="fade-up" data-aos-delay="160">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/musique.webp" width="900" height="408" alt="Artistes les plus écoutés par Martin sur Spotify" loading="lazy"></div></div>
                     <h3>Musique</h3>
                     <p>La musique fait partie intégrante de mon quotidien. J'écoute des styles variés et j'aime découvrir de nouveaux artistes et sonorités.</p>
                 </a>
 
-                <a href="jeuxvideo.html" class="loisir" data-aos="fade-up" data-aos-delay="0">
-                    <img src="img/accueil/jeuxvideo.webp" width="900" height="514" alt="Illustration du jeu War Thunder" loading="lazy">
+                <a href="jeuxvideo.html" class="loisir jeuxvideo" data-aos="fade-up" data-aos-delay="0">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/jeuxvideo.webp" width="900" height="539" alt="Illustration du jeu War Thunder" loading="lazy"></div></div>
                     <h3>Jeux vidéo</h3>
                     <p>Joueur régulier, je m'intéresse aux mécaniques de gameplay et au game design. Les jeux vidéo sont pour moi une source constante d'inspiration créative.</p>
                 </a>
 
-                <a href="sport.html" class="loisir" data-aos="fade-up" data-aos-delay="80">
-                    <img src="img/accueil/sport.webp" width="900" height="507" alt="Le stade Bollaert-Delelis pendant un match du RC Lens" loading="lazy">
+                <a href="sport.html" class="loisir sport" data-aos="fade-up" data-aos-delay="80">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/sport.webp" width="900" height="507" alt="Le stade Bollaert-Delelis pendant un match du RC Lens" loading="lazy"></div></div>
                     <h3>Sport</h3>
                     <p>Le sport est essentiel pour maintenir un équilibre entre vie professionnelle et personnelle. Je pratique régulièrement pour rester en forme.</p>
                 </a>
 
-                <a href="automobile.html" class="loisir" data-aos="fade-up" data-aos-delay="160">
-                    <img src="img/accueil/automobile.webp" width="900" height="506" alt="La Honda Civic de Martin" loading="lazy">
+                <a href="automobile.html" class="loisir automobile" data-aos="fade-up" data-aos-delay="160">
+                    <div class="loisir-visuel"><div class="objet"><img src="img/accueil/automobile.webp" width="900" height="506" alt="La Honda Civic de Martin" loading="lazy"></div></div>
                     <h3>Automobile</h3>
                     <p>Passionné d'automobile, je suis fasciné par les évolutions technologiques du secteur, de la mécanique traditionnelle aux véhicules électriques.</p>
                 </a>

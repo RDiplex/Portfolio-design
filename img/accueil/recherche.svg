@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420">
+  <!-- Page web -->
+  <path d="M40 74a24 24 0 0 1 24-24h352a24 24 0 0 1 24 24v292a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24z" fill="#7E1414"/>
+  <path d="M24 58a24 24 0 0 1 24-24h352a24 24 0 0 1 24 24v292a24 24 0 0 1-24 24H48a24 24 0 0 1-24-24z" fill="#FAF0E6"/>
+  <path d="M24 58a24 24 0 0 1 24-24h352a24 24 0 0 1 24 24v26H24z" fill="#211A17"/>
+  <circle cx="52" cy="59" r="7" fill="#FEB68F"/><circle cx="74" cy="59" r="7" fill="#F4CA16"/><circle cx="96" cy="59" r="7" fill="#4071F4"/>
+  <!-- Barre de recherche -->
+  <rect x="54" y="108" width="340" height="48" rx="24" fill="#fff" stroke="#211A17" stroke-width="4"/>
+  <circle cx="82" cy="130" r="8" fill="none" stroke="#B22222" stroke-width="4"/><path d="m88 136 7 7" stroke="#B22222" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 132h118" stroke="#211A17" stroke-width="8" stroke-linecap="round"/><path d="M246 120v24" stroke="#B22222" stroke-width="4" stroke-linecap="round"/>
+  <!-- Contenu -->
+  <rect x="54" y="184" width="86" height="76" rx="14" fill="#4071F4"/><path d="m54 246 28-30 24 24 12-11 22 21v-4 0 0a14 14 0 0 1-14 14H68a14 14 0 0 1-14-14z" fill="#2B54C4"/><circle cx="118" cy="205" r="8" fill="#F4CA16"/>
+  <path d="M160 200h150M160 224h210M160 248h120" stroke="#E3D3C2" stroke-width="12" stroke-linecap="round"/><path d="M160 200h110" stroke="#4071F4" stroke-width="12" stroke-linecap="round"/>
+  <rect x="54" y="280" width="86" height="70" rx="14" fill="#FEB68F"/><path d="M54 326c24-26 50 6 86-22v32a14 14 0 0 1-14 14H68a14 14 0 0 1-14-14z" fill="#F08D5B"/>
+  <path d="M160 296h130M160 320h190M160 344h90" stroke="#E3D3C2" stroke-width="12" stroke-linecap="round"/><path d="M160 296h84" stroke="#4071F4" stroke-width="12" stroke-linecap="round"/>
+  <!-- Loupe -->
+  <path d="m434 336 54 58" stroke="#211A17" stroke-width="34" stroke-linecap="round"/>
+  <path d="m446 349 42 45" stroke="#F4CA16" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="372" cy="268" r="86" fill="#FFFDF9"/>
+  <clipPath id="v"><circle cx="372" cy="268" r="80"/></clipPath>
+  <g clip-path="url(#v)"><path d="M270 236h150M270 276h200M270 316h130" stroke="#E3D3C2" stroke-width="20" stroke-linecap="round"/><path d="M270 236h136" stroke="#B22222" stroke-width="20" stroke-linecap="round"/><path d="M300 180l60-20-90 190-40 0z" fill="#fff" opacity=".55"/></g>
+  <circle cx="372" cy="268" r="84" fill="none" stroke="#211A17" stroke-width="18"/>
+  <path d="M312 238a68 68 0 0 1 34-32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+</svg>
