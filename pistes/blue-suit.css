@@ -1,0 +1,383 @@
+/* Piste « Blue Suit » : mur de béton clair, table et tissu bleu marine, pomme verte et pamplemousse.
+   Complète common-styles.css. Lettres : capitales grasses espacées, E sans montant comme sur l'étiquette. */
+
+.costume {
+    --marine: #2B2560;
+    --nuit: #1A1640;
+    --pomme: #C3D860;
+    --agrume: #E8734F;
+    --blanc: #FBFAF7;
+    --beton: #D5D2CF url(img/beton.webp);
+    --tissu: var(--marine) url(img/tissage.svg);
+    --jaune: var(--pomme);
+    --beige: var(--blanc);
+    --encre: var(--nuit);
+    --rouge: var(--marine);
+    --arrondi: 0px;
+    background: var(--beton);
+    color: var(--nuit);
+    font-family: 'Barlow', sans-serif;
+}
+
+.costume h2,
+.costume h3 {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Menu */
+.costume .menu {
+    border-radius: 6px;
+    background: var(--tissu);
+}
+
+.costume .menu a {
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.costume .menu .menu-cv {
+    background: var(--pomme);
+    font-weight: 600;
+}
+
+/* Intro : une nature morte, soleil dur venu de la droite */
+.costume .intro {
+    --table: 25%;
+    display: block;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    background:
+        linear-gradient(105deg, rgba(20, 16, 60, 0.3), transparent 34%, rgba(255, 255, 255, 0.35) 62%, transparent 90%),
+        var(--beton);
+}
+
+.costume .plateau {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: calc(var(--table) + 5%);
+    background: linear-gradient(100deg, rgba(10, 8, 34, 0.55), transparent 55%), var(--marine);
+    clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%);
+}
+
+.costume .martinpp {
+    position: absolute;
+    inset: auto auto calc(var(--table) - 0.5%) 47%;
+    width: min(46vw, 72vh, 680px);
+    height: auto;
+    /* L'ombre portée sur le mur */
+    filter: drop-shadow(-64px 26px 14px rgba(26, 20, 60, 0.42));
+}
+
+.costume .pomme,
+.costume .pamplemousse,
+.costume .raphia {
+    position: absolute;
+    z-index: 3;
+    height: auto;
+}
+
+.costume .pomme {
+    left: 37%;
+    bottom: 7%;
+    width: min(17vw, 27vh);
+    filter: drop-shadow(-26px 16px 9px rgba(10, 8, 34, 0.55));
+}
+
+.costume .pamplemousse {
+    right: -2%;
+    bottom: 2%;
+    width: min(29vw, 46vh);
+    filter: drop-shadow(-26px 16px 9px rgba(10, 8, 34, 0.55));
+}
+
+.costume .raphia {
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    width: min(46vw, 640px);
+}
+
+.costume .intro h1 {
+    position: absolute;
+    left: max(clamp(20px, 5vw, 72px), calc(50vw - 660px));
+    top: 21%;
+    z-index: 4;
+    font-size: clamp(56px, 8.8vw, 150px);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--marine);
+}
+
+.costume .intro-name {
+    margin: 0 0 0.9em;
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(20px, 1.9vw, 30px);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+
+.costume .intro-charge,
+.costume .intro-seo {
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    color: inherit;
+    white-space: nowrap;
+}
+
+/* E sans montant : trois barres dessinées à la place de la lettre, qui reste dans le texte */
+.costume .e {
+    position: relative;
+    display: inline-block;
+    width: 0.5em;
+    margin: 0 0.09em 0 0.02em;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 0;
+    color: transparent;
+}
+
+.costume .e::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.17em;
+    height: 0.7em;
+    background: linear-gradient(var(--marine) 0 0) 0 0 / 100% 19%, linear-gradient(var(--marine) 0 0) 0 50% / 92% 19%, linear-gradient(var(--marine) 0 0) 0 100% / 100% 19%;
+    background-repeat: no-repeat;
+}
+
+.costume .e.accent::after {
+    content: '';
+    position: absolute;
+    left: 0.18em;
+    bottom: 0.93em;
+    width: 0.24em;
+    height: 0.12em;
+    background: var(--agrume);
+    transform: skewX(-38deg);
+}
+
+/* Sections */
+.costume .bande h2 {
+    font-size: clamp(34px, 6vw, 88px);
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+}
+
+.costume #apropos { background: var(--tissu); }
+.costume #competences { background: var(--beton); color: var(--nuit); }
+.costume #projets { background: var(--pomme); }
+.costume #projets h2 { color: var(--nuit); }
+.costume #hobbies { background: var(--beton); }
+.costume #contact { background: var(--tissu); }
+.costume .copyright-footer { background: var(--nuit); }
+
+/* À propos */
+.costume .apropos-intro .apropos-accroche {
+    font-size: clamp(25px, 3vw, 44px);
+    font-weight: 500;
+}
+
+.costume .parcours,
+.costume .skill-card,
+.costume .projet,
+.costume .loisir {
+    border-radius: 4px;
+}
+
+.costume .parcours img { background: var(--pomme); }
+.costume .parcours.solaire img { background: #B9B5E8; }
+.costume .parcours.liens img { background: var(--agrume); }
+
+.costume .parcours p {
+    font-size: 18px;
+}
+
+/* Compétences : ombres nettes, comme au soleil */
+.costume .skill-card {
+    background: var(--blanc);
+    color: var(--nuit);
+    box-shadow: -10px 12px 0 rgba(26, 22, 64, 0.2);
+}
+
+.costume .skill-card.seo { background: var(--tissu); color: var(--blanc); }
+.costume .skill-card.analytics { background: var(--pomme); }
+.costume .skill-card.conversion { background: var(--agrume); }
+.costume .skill-card.management { background: var(--marine); color: var(--blanc); }
+
+.costume .skill-card-title {
+    font-size: clamp(19px, 1.5vw, 22px);
+    letter-spacing: 0.03em;
+}
+
+.costume .skill-card.seo .skill-card-title {
+    font-size: clamp(52px, 6.4vw, 92px);
+    letter-spacing: 0.08em;
+    color: var(--pomme);
+}
+
+.costume .skill-badge,
+.costume .skill-card.cms .skill-badge {
+    border-radius: 3px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.costume .skill-badge:hover,
+.costume .skill-card.cms .skill-badge:hover {
+    background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.costume .skill-card.seo .skill-badge {
+    background: #3A3378;
+}
+
+/* Projets */
+.costume .projet {
+    background: var(--blanc);
+    box-shadow: -10px 12px 0 rgba(60, 80, 10, 0.32);
+}
+
+.costume .projet-image {
+    border-radius: 2px;
+}
+
+.costume .projet .dates {
+    font-family: 'Barlow', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #B6401F;
+}
+
+.costume .projet h3 {
+    font-size: 23px;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+}
+
+.costume .projet.mks h3,
+.costume .projet.vdl h3 {
+    font-size: clamp(27px, 3vw, 42px);
+}
+
+.costume .projet h3 span {
+    font-family: 'Barlow', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+/* Centres d'intérêt */
+.costume .loisir {
+    background: var(--blanc);
+    box-shadow: -10px 12px 0 rgba(26, 22, 64, 0.2);
+}
+
+.costume .objet {
+    filter: drop-shadow(-16px 14px 0 rgba(26, 22, 64, 0.28));
+}
+
+.costume .loisir.hardware { --fond: var(--pomme); }
+.costume .loisir.cinema { --fond: var(--agrume); }
+.costume .loisir.musique { --fond: #B9B5E8; }
+.costume .loisir.jeuxvideo { --fond: #B9B5E8; }
+.costume .loisir.sport { --fond: var(--pomme); }
+.costume .loisir.automobile { --fond: var(--agrume); }
+
+.costume .cinema .objet,
+.costume .jeuxvideo .objet {
+    filter: none;
+}
+
+.costume .musique .objet::before {
+    background:
+        radial-gradient(circle, var(--blanc) 0 4%, var(--agrume) 4.5% 17%, transparent 17.5%),
+        conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.22) 12%, transparent 17% 58%, rgba(255, 255, 255, 0.22) 62%, transparent 67%),
+        repeating-radial-gradient(circle, #1A1640 0 3px, #332D66 3.5px 4px);
+}
+
+.costume .jeuxvideo .objet {
+    background: linear-gradient(90deg, var(--agrume) 48px, var(--encre) 48px calc(100% - 48px), var(--pomme) calc(100% - 48px));
+}
+
+/* Médaille et capuchon argentés, comme le bouchon du flacon */
+.costume .sport img {
+    border-color: #E9EAEE;
+    outline-color: #A9ABB8;
+}
+
+.costume .sport .objet::after {
+    background: #A9ABB8;
+}
+
+.costume .sport .objet::before {
+    background: linear-gradient(90deg, var(--marine) 0 33%, var(--blanc) 33% 67%, var(--agrume) 67%);
+}
+
+.costume .loisir h3 {
+    font-size: clamp(25px, 2.2vw, 31px);
+}
+
+.costume .loisir p {
+    font-size: 18px;
+}
+
+/* Me trouver */
+.costume .contact-liens h3 {
+    font-size: 22px;
+}
+
+.costume .contact-mail {
+    font-weight: 600;
+}
+
+.costume .bouton {
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.costume #map {
+    border-radius: 4px;
+    background: var(--pomme);
+    color: var(--marine);
+}
+
+@media (max-width: 991px) {
+    .costume .intro {
+        --table: 17%;
+        height: 100svh;
+        min-height: 660px;
+        max-height: 1050px;
+    }
+
+    .costume .intro h1 {
+        top: 104px;
+        font-size: clamp(56px, 16.5vw, 120px);
+    }
+
+    .costume .intro-name {
+        margin-bottom: 0.5em;
+    }
+
+    .costume .martinpp {
+        left: 54%;
+        width: min(98vw, 44vh);
+        transform: translateX(-50%);
+        filter: drop-shadow(-40px 18px 10px rgba(26, 20, 60, 0.42));
+    }
+
+    .costume .pomme { left: 5%; bottom: 5%; width: min(31vw, 20vh); }
+    .costume .pamplemousse { right: -8%; bottom: 3%; width: min(52vw, 32vh); }
+}

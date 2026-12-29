@@ -1,0 +1,513 @@
+/* Piste « My Hero » : velours bleu nuit, bleu électrique et or.
+   Complète common-styles.css. Lettres : Jost fine puis grasse, comme MY / HERO sur l'étiquette. */
+
+.heros {
+    --nuit: #070518;
+    --marine: #141B45;
+    --electrique: #2B46D8;
+    --or: #E6B774;
+    --clair: #EEF0FB;
+    --metal: linear-gradient(100deg, #A9702F, #F6D79B 30%, #C88F48 55%, #FFE9BE 78%, #A8713A);
+    /* Capuchon doré, vu de face : reflets verticaux */
+    --capuchon: linear-gradient(90deg, #7B4A1C, #F4CE8E 12%, #C98F47 26%, #5D3614 44%, #8D5A25 58%, #FFE3AE 74%, #D59F57 86%, #7B4A1C);
+    --etiquette: radial-gradient(90% 45% at 15% 62%, rgba(58, 92, 255, 0.55), transparent), linear-gradient(200deg, #3450E0, #27339C 32%, #1B1A55 62%, #140C2B);
+    --jaune: var(--or);
+    --beige: var(--clair);
+    --encre: var(--nuit);
+    --arrondi: 0px;
+    background: var(--nuit);
+    color: var(--clair);
+    font-family: 'Jost', sans-serif;
+}
+
+.heros h2,
+.heros h3 {
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.heros a:focus-visible {
+    outline-color: var(--or);
+}
+
+/* Menu */
+.heros .menu {
+    background: rgba(13, 12, 42, 0.86);
+    border: 1px solid rgba(230, 183, 116, 0.35);
+    border-radius: 10px;
+}
+
+.heros .menu a {
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.heros .menu .menu-cv {
+    background: var(--metal);
+    color: var(--nuit);
+    font-weight: 500;
+}
+
+/* Intro : un faisceau de lumière traverse le velours et suit la souris */
+.heros .intro {
+    max-width: none;
+    max-height: none;
+    grid-template-columns: 52% 48%;
+    padding: 0 0 0 max(clamp(20px, 5vw, 72px), calc(50vw - 660px));
+    overflow: hidden;
+    background:
+        url(img/grain.png),
+        radial-gradient(52% 38% at 64% 88%, #2B4596, transparent),
+        radial-gradient(40% 30% at 30% 72%, rgba(43, 69, 150, 0.65), transparent),
+        linear-gradient(180deg, #0B081F, #17174A 60%, #0C0B2C);
+}
+
+.heros .intro::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 46%;
+    width: 46vw;
+    height: 170%;
+    background: linear-gradient(90deg, transparent, rgba(96, 124, 255, 0.42) 45%, rgba(130, 152, 255, 0.5) 55%, transparent);
+    filter: blur(38px);
+    rotate: 28deg;
+    transform: translateX(calc(var(--mx, 0) * 420px));
+    transition: transform 0.7s ease-out;
+}
+
+.heros .intro h1 {
+    z-index: 2;
+    font-size: clamp(84px, 11.2vw, 196px);
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+.heros .intro-name {
+    margin: 0 0 1em 0.1em;
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(20px, 1.9vw, 30px);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+}
+
+.heros .intro-charge,
+.heros .intro-seo {
+    display: block;
+    width: fit-content;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: transparent;
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.heros .intro-charge { font-weight: 200; }
+.heros .intro-seo { font-weight: 700; }
+
+/* L'étiquette : capuchon doré en haut, bleu électrique dessous */
+.heros .etiquette,
+.heros .martinpp {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+}
+
+.heros .etiquette {
+    --l: min(27vw, 44vh, 400px);
+    position: relative;
+    align-self: end;
+    width: var(--l);
+    height: 76%;
+}
+
+.heros .etiquette::before {
+    content: '';
+    position: absolute;
+    inset: 0 3% auto;
+    height: 18%;
+    border-radius: 12px 12px 4px 4px;
+    background:
+        linear-gradient(180deg, rgba(255, 240, 205, 0.7) 0 2px, transparent 2px 82%, rgba(70, 36, 8, 0.65) 82% 84%, rgba(255, 233, 190, 0.6) 84% 86%, transparent 86%),
+        var(--capuchon);
+}
+
+.heros .etiquette::after {
+    content: '';
+    position: absolute;
+    inset: 18.5% 0 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--etiquette);
+    box-shadow: 0 0 120px rgba(60, 90, 255, 0.35);
+}
+
+.heros .martinpp {
+    position: relative;
+    inset: auto;
+    align-self: end;
+    width: calc(min(27vw, 44vh, 400px) * 1.75);
+    translate: -5% 0; /* le visage est un peu à droite dans l'image */
+    max-width: none;
+    height: auto;
+}
+
+/* Sections : le titre est écrit à la verticale, comme sur le tube */
+.heros .bande {
+    color: var(--clair);
+}
+
+.heros .bande::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(img/grain.png);
+    pointer-events: none;
+}
+
+.heros .bande .container {
+    position: relative;
+}
+
+.heros #apropos { background: linear-gradient(115deg, #0C0B2C 20%, #1C2B78 55%, #0F0E36 85%); }
+.heros #competences { background: linear-gradient(180deg, #0F0E36, #0A081F); }
+.heros #projets { background: linear-gradient(65deg, #0A081F 15%, #223690 60%, #12123F); }
+.heros #hobbies { background: linear-gradient(180deg, #0D0B2A, #0A081F); }
+.heros #contact { background: linear-gradient(120deg, #0A081F 20%, #2A40AE 70%, #14154A); }
+
+.heros .bande h2,
+.heros #projets h2 {
+    font-size: clamp(46px, 11vw, 104px);
+    line-height: 1.25; /* place pour les accents */
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: transparent;
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+@media (min-width: 1100px) {
+    .heros .bande .container {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: clamp(40px, 5vw, 84px);
+        align-items: start;
+    }
+
+    .heros .bande h2 {
+        grid-row: 1 / span 9;
+        margin: 0;
+        font-size: 96px;
+        white-space: nowrap;
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        justify-self: start;
+    }
+
+    .heros .bande .container > :not(h2) {
+        grid-column: 2;
+    }
+}
+
+/* À propos */
+.heros .apropos-intro {
+    margin-bottom: clamp(48px, 5vw, 72px);
+}
+
+.heros .apropos-intro .apropos-accroche {
+    font-size: clamp(25px, 2.7vw, 40px);
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+.heros .parcours,
+.heros .skill-card,
+.heros .projet {
+    border-radius: 12px;
+    background: var(--etiquette);
+    color: var(--clair);
+}
+
+/* Bague dorée en haut des cartes */
+.heros .parcours,
+.heros .projet {
+    border-top: 14px solid transparent;
+    background:
+        var(--etiquette) padding-box,
+        var(--capuchon) border-box;
+}
+
+.heros .parcours img {
+    height: 190px;
+    padding: 26px 26px 0;
+    background: none;
+    object-fit: contain;
+    object-position: 0 100%;
+}
+
+.heros .parcours p {
+    font-size: 18px;
+}
+
+/* Compétences */
+.heros .skill-card {
+    border: 1px solid rgba(143, 163, 255, 0.28);
+    background: linear-gradient(200deg, rgba(52, 80, 224, 0.4), rgba(20, 12, 43, 0.5));
+}
+
+.heros .skill-card.seo {
+    border: 0;
+    background: var(--etiquette);
+}
+
+.heros .skill-card-title {
+    font-size: clamp(21px, 1.55vw, 23px);
+    letter-spacing: 0;
+    color: var(--or);
+}
+
+.heros .skill-card.seo .skill-card-title {
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.heros .skill-badge,
+.heros .skill-card.cms .skill-badge {
+    border-color: rgba(238, 240, 251, 0.28);
+    border-radius: 6px;
+    background: rgba(7, 5, 24, 0.38);
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.heros .skill-badge:hover {
+    background: var(--electrique);
+}
+
+/* Projets */
+.heros .projet:hover {
+    color: var(--clair);
+}
+
+.heros .projet-image {
+    border-radius: 6px;
+}
+
+.heros .projet:hover .projet-image {
+    box-shadow: 0 20px 50px rgba(4, 4, 30, 0.7);
+}
+
+.heros .projet .dates {
+    font-family: 'Jost', sans-serif;
+    font-size: 18px;
+    color: var(--or);
+}
+
+.heros .projet h3 {
+    font-size: 27px;
+    line-height: 1.1;
+}
+
+.heros .projet.mks h3,
+.heros .projet.vdl h3 {
+    font-size: clamp(30px, 3.2vw, 46px);
+}
+
+.heros .projet h3 span {
+    font-family: 'Jost', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/* Centres d'intérêt : une collection de tubes */
+.heros .loisirs-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 4vw, 56px) clamp(28px, 4vw, 60px);
+}
+
+.heros .loisir {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+}
+
+.heros .loisir,
+.heros .loisir:hover {
+    color: var(--clair);
+    box-shadow: none;
+}
+
+.heros .loisir-visuel {
+    display: block;
+    grid-row: 1 / 3;
+    height: 340px;
+    background: none;
+    perspective: 700px;
+}
+
+.heros .objet {
+    all: unset;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+    transition: transform 0.25s ease-out;
+}
+
+.heros .objet img {
+    all: unset;
+    position: absolute;
+    inset: 29% 0 0;
+    display: block;
+    width: 100%;
+    height: 71%;
+    object-fit: cover;
+    overflow: clip;
+    border-radius: 8px 8px 14px 14px;
+}
+
+.heros .cinema img { object-position: 47% 50%; }
+.heros .automobile img { object-position: 78% 50%; }
+.heros .musique img { object-position: 51% 50%; }
+.heros .hardware img { object-position: 55% 50%; }
+
+/* Le capuchon */
+.heros .objet::before {
+    all: unset;
+    content: '';
+    position: absolute;
+    inset: 0 4% auto;
+    height: 27%;
+    border-radius: 6px 6px 3px 3px;
+    background:
+        linear-gradient(180deg, rgba(255, 240, 205, 0.7) 0 2px, transparent 2px 12%, rgba(70, 36, 8, 0.55) 12% 14%, transparent 14% 80%, rgba(70, 36, 8, 0.55) 80% 82%, rgba(255, 233, 190, 0.6) 82% 85%, transparent 85%),
+        var(--capuchon);
+    transition: translate 0.35s ease-out;
+}
+
+.heros .loisir:hover .objet::before {
+    translate: 0 -12px;
+}
+
+/* Le verre : bords sombres, reflet clair */
+.heros .objet::after {
+    all: unset;
+    content: '';
+    position: absolute;
+    inset: 29% 0 0;
+    border-radius: 8px 8px 14px 14px;
+    background: linear-gradient(90deg, rgba(7, 5, 40, 0.85), rgba(7, 5, 40, 0.1) 22%, rgba(255, 255, 255, 0.3) 30%, transparent 40% 68%, rgba(7, 5, 40, 0.8));
+}
+
+.heros .loisir h3 {
+    align-self: end;
+    margin: 0 0 10px;
+    font-size: clamp(30px, 2.7vw, 38px);
+    color: var(--or);
+}
+
+.heros .loisir p {
+    margin: 0;
+    font-size: 18px;
+}
+
+.heros .loisir h3 { align-self: start; margin-top: 88px; }
+
+/* Me trouver */
+.heros .contact-liens h3 {
+    font-weight: 400;
+}
+
+.heros .contact-mail {
+    font-size: clamp(20px, 2.5vw, 34px);
+    font-weight: 300;
+    text-decoration-thickness: 1px;
+}
+
+.heros .bouton {
+    border-width: 1px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.heros .bouton-plein {
+    border-color: transparent;
+    background: var(--metal);
+}
+
+.heros #map {
+    border-radius: 12px;
+    background: var(--marine);
+    color: var(--or);
+}
+
+.heros .copyright-footer {
+    background: var(--nuit);
+}
+
+@media (max-width: 991px) {
+    .heros .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: 100svh;
+        min-height: 660px;
+        max-height: 1050px;
+        padding: 108px clamp(20px, 4vw, 56px) 0;
+    }
+
+    .heros .intro h1 {
+        font-size: clamp(68px, 20vw, 150px);
+    }
+
+    .heros .intro-name {
+        margin-bottom: 0.5em;
+    }
+
+    .heros .etiquette {
+        --l: min(58vw, 27vh);
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        height: 50%;
+        translate: -50% 0;
+    }
+
+    .heros .martinpp {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: calc(min(58vw, 27vh) * 1.75);
+        margin: 0;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 760px) {
+    .heros .loisirs-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .heros .loisir {
+        grid-template-columns: 104px 1fr;
+        column-gap: 20px;
+    }
+
+    .heros .loisir-visuel {
+        height: 270px;
+    }
+
+    .heros .loisir h3 {
+        margin-top: 40px;
+    }
+}

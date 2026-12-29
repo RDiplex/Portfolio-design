@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <!-- Soleil -->
+  <circle cx="288" cy="86" r="50" fill="#E0AE66"/><path d="M288 36a50 50 0 0 1 0 100 62 62 0 0 0 0-100z" fill="#B97F3C"/>
+  <path d="M288 6v14M288 152v14M208 86h14M354 86h14M231 29l10 10M335 133l10 10M345 29l-10 10M241 133l-10 10" stroke="#E0AE66" stroke-width="9" stroke-linecap="round"/>
+  <!-- Panneau -->
+  <path d="M176 190h22v50h-22z" fill="#0B0822"/>
+  <path d="M96 90h170l40 112H60z" fill="#0B0822"/>
+  <path d="M104 99h45l-8 41H89zM159 99h45l6 41h-59zM214 99h45l15 41h-54zM86 150h53l-9 43H71zM149 150h62l7 43h-78zM221 150h57l15 43h-65z" fill="#1A2A8C"/>
+  <path d="M104 99h45l-8 41H89zM159 99h45l-52 41h-1zM86 150h53l-52 43H71z" fill="#8FA3FF"/>
+</svg>
