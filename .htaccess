@@ -1,0 +1,16 @@
+# Interdit d'afficher la liste des fichiers d'un dossier (ex. /img/)
+Options -Indexes
+
+RewriteEngine On
+
+# 1. www vers sans www (en HTTPS, en un seul saut)
+RewriteCond %{HTTP_HOST} ^www\.martinhouziaux\.com$ [NC]
+RewriteRule ^(.*)$ https://martinhouziaux.com/$1 [R=301,L]
+
+# 2. HTTP vers HTTPS
+RewriteCond %{ENV:HTTPS} !on
+RewriteRule ^(.*)$ https://martinhouziaux.com/$1 [R=301,L]
+
+# 3. /index.html vers /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://martinhouziaux.com/ [R=301,L]
